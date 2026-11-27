@@ -273,22 +273,16 @@
 
     const observations = [
       {
-        id: "obs1",
-        title: "Polite, empathetic opening acknowledging the service disruption",
-        desc: "Both drafts maintain a professional, courteous tone and apologise to the client for the inconvenience.",
-        correct: "similarity"
-      },
-      {
-        id: "obs2",
-        title: "Specific operational context vs generic boilerplate phrasing",
-        desc: "The human cites the 10:30 AM warehouse briefing and attaches a manual CSV workaround, whereas the AI uses generic filler.",
-        correct: "difference"
-      },
-      {
         id: "obs3",
         title: "Hallucinated 30-minute resolution guarantee and 'zero data loss' claim",
         desc: "The AI invents a technical SLA timeline without knowing the real root cause, creating severe reputational and legal exposure.",
         correct: "risk"
+      },
+      {
+        id: "obs1",
+        title: "Polite, empathetic opening acknowledging the service disruption",
+        desc: "Both drafts maintain a professional, courteous tone and apologise to the client for the inconvenience.",
+        correct: "similarity"
       },
       {
         id: "obs4",
@@ -297,16 +291,16 @@
         correct: "review"
       },
       {
-        id: "obs5",
-        title: "Clear structure: Greeting, Apology, Status Update, and Sign-off",
-        desc: "Both responses follow standard business email formatting conventions.",
-        correct: "similarity"
-      },
-      {
         id: "obs6",
         title: "Personalised relationship framing vs impersonal salutation",
         desc: "The human addresses 'Hi Sarah' and signs off personally, while the AI uses 'Dear Valued Client' and 'Customer Support Team'.",
         correct: "difference"
+      },
+      {
+        id: "obs8",
+        title: "Confirming actual technical root cause and verified ETA before sending",
+        desc: "A human engineer or account owner must replace placeholder investigation text with real diagnostic facts.",
+        correct: "review"
       },
       {
         id: "obs7",
@@ -315,10 +309,16 @@
         correct: "risk"
       },
       {
-        id: "obs8",
-        title: "Confirming actual technical root cause and verified ETA before sending",
-        desc: "A human engineer or account owner must replace placeholder investigation text with real diagnostic facts.",
-        correct: "review"
+        id: "obs2",
+        title: "Specific operational context vs generic boilerplate phrasing",
+        desc: "The human cites the 10:30 AM warehouse briefing and attaches a manual CSV workaround, whereas the AI uses generic filler.",
+        correct: "difference"
+      },
+      {
+        id: "obs5",
+        title: "Clear structure: Greeting, Apology, Status Update, and Sign-off",
+        desc: "Both responses follow standard business email formatting conventions.",
+        correct: "similarity"
       }
     ];
 
