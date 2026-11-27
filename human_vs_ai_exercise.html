@@ -375,7 +375,7 @@
         item.id = "item-" + obs.id;
 
         let chipsHtml = categories.map(cat => {
-          return '<button class="cat-chip" id="btn-' + obs.id + '-' + cat.key + '" onclick="chooseCategory('' + obs.id + '', '' + cat.key + '')">' +
+          return '<button class="cat-chip" id="btn-' + obs.id + '-' + cat.key + '" onclick="chooseCategory(\'' + obs.id + '\', \'' + cat.key + '\')">' +
                  cat.label + '</button>';
         }).join("");
 
