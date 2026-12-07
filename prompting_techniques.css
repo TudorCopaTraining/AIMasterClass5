@@ -682,3 +682,28 @@ header {
   .lab-footer { flex-direction: column; text-align: center; gap: 1rem; }
   .overview-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 }
+
+.triage-feedback {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  display: none;
+}
+
+.triage-feedback.correct {
+  display: block;
+  background: #FFFFFF;
+  border: 1px solid #86EFAC;
+  border-left: 4px solid var(--success);
+  color: var(--success);
+}
+
+.triage-feedback.incorrect {
+  display: block;
+  background: #FFFFFF;
+  border: 1px solid #FCA5A5;
+  border-left: 4px solid var(--danger);
+  color: var(--danger);
+}
