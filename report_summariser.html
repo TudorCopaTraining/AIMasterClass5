@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPA | Prompt Engineering Lab: Summarise a Report</title>
+  <link rel="stylesheet" href="report_summariser.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <h1>Prompt Engineering Practical Lab: Summarise a Report</h1>
+      <p>COPA Level 4 AI &amp; Automation Practitioner | Executive Extraction, Grounding &amp; Hallucination Verification</p>
+    </div>
+    <div class="header-actions">
+      <div class="score-badge">Mastery Progress: <strong id="progress-text">0 / 3 Checkpoints</strong></div>
+      <button class="btn-header-reset" onclick="resetSummariserLab()">↺ Reset Activity</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero Briefing Banner -->
+    <section class="hero-banner">
+      <div>
+        <h2>Applied Prompting: Distilling Complex Operational Reports into Executive Briefs</h2>
+        <p>
+          Practise extracting decision-ready insights from a dense operational report without losing critical metrics, introducing hallucinations, or exceeding strict word limits.
+        </p>
+      </div>
+      <div style="text-align: right; font-size: 0.8rem; color: #64748B;">
+        <span>Apprenticeship Alignment:</span><br>
+        <strong style="color: var(--copa-navy); font-size: 1rem;">Level 4 AI Practitioner (K6 &amp; S7)</strong>
+      </div>
+    </section>
+
+    <!-- Task Overview & What Must Be Completed -->
+    <section class="task-overview-card">
+      <div class="overview-header">
+        <div class="overview-title">
+          <span class="overview-icon">📑</span>
+          <div>
+            <h3>Task Overview &amp; What Must Be Completed</h3>
+            <p>Read the source Q3 Operations &amp; Automation Report below, then complete all 3 summarisation checkpoints.</p>
+          </div>
+        </div>
+        <div class="overview-status-pill" id="checklist-overall-pill">
+          0 of 3 Checkpoints Completed
+        </div>
+      </div>
+
+      <div class="requirements-grid">
+        <!-- Checkpoint 1 -->
+        <div class="req-item" id="req-box-1" onclick="switchModule(1)">
+          <div class="req-checkbox" id="req-chk-1">1</div>
+          <div class="req-content">
+            <h4>1. Executive Signal vs Noise Triage</h4>
+            <p>Classify 6 report statements into Core Executive Metrics, Operational Risks, or Non-Essential Detail.</p>
+            <span class="req-tag">Module 1 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 2 -->
+        <div class="req-item" id="req-box-2" onclick="switchModule(2)">
+          <div class="req-checkbox" id="req-chk-2">2</div>
+          <div class="req-content">
+            <h4>2. Grounded Summarisation Prompt Builder</h4>
+            <p>Upgrade "Summarise this report" with Audience, Format, Length Constraint, and Grounding rules.</p>
+            <span class="req-tag">Module 2 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 3 -->
+        <div class="req-item" id="req-box-3" onclick="switchModule(3)">
+          <div class="req-checkbox" id="req-chk-3">3</div>
+          <div class="req-content">
+            <h4>3. Summary Accuracy &amp; Distortion Audit</h4>
+            <p>Inspect an AI-generated summary and flag the 3 distorted figures and unsupported recommendations.</p>
+            <span class="req-tag">Module 3 Task</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Source Report Document -->
+    <section class="report-source-card">
+      <div class="report-header">
+        <h3>Source Document: Q3 Regional Logistics &amp; Cloud Automation Performance Report</h3>
+        <span class="activity-badge">Grounding Source Text</span>
+      </div>
+
+      <div class="report-document-box">
+        <div class="report-meta">
+          <span><strong>Author:</strong> Helen Vance (Operations Lead)</span>
+          <span><strong>Period:</strong> 1 July – 30 September 2026</span>
+          <span><strong>Distribution:</strong> Executive Board &amp; IT Steering Group</span>
+        </div>
+        <p>
+          <strong>1. Throughput &amp; Automation Gains:</strong> During Q3, the Manchester and Birmingham fulfilment hubs processed 142,800 customer dispatches, representing a 14% volume increase over Q2. Deploying automated Power Automate invoice matching reduced manual finance reconciliation time from 18 hours per week to 3.5 hours per week, saving an estimated £11,400 in operational overtime across the quarter.
+        </p>
+        <p>
+          <strong>2. System Incidents &amp; Bottlenecks:</strong> Two unplanned API gateway timeouts occurred on 14 August and 9 September due to third-party courier webhook throttling, delaying 610 parcel manifests by an average of 45 minutes. On-time dispatch SLA stood at 97.4%, narrowly below our 98.5% board target. Additionally, three legacy warehouse barcode scanners in Birmingham failed firmware updates and require hardware replacement before peak November trading.
+        </p>
+        <p>
+          <strong>3. Q4 Budget &amp; Action Recommendations:</strong> Operations requests £6,200 in Q4 capital expenditure to replace the three Birmingham scanners and implement an exponential-backoff retry queue on the courier API connector. Note: Staff summer social events and office canteen refurbishments in Manchester were completed within existing facilities budgets with no operational impact.
+        </p>
+      </div>
+    </section>
+
+    <!-- Module Navigation Tabs -->
+    <nav class="module-nav">
+      <div class="nav-card active" id="tab-mod-1" onclick="switchModule(1)">
+        <div class="nav-num" id="badge-mod-1">1</div>
+        <div class="nav-text">
+          <h4>Module 1: Signal vs Noise Triage</h4>
+          <span>Filter Key Facts for Executives</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-2" onclick="switchModule(2)">
+        <div class="nav-num" id="badge-mod-2">2</div>
+        <div class="nav-text">
+          <h4>Module 2: Prompt Builder Workbench</h4>
+          <span>Engineer a Bounded Summary Prompt</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-3" onclick="switchModule(3)">
+        <div class="nav-num" id="badge-mod-3">3</div>
+        <div class="nav-text">
+          <h4>Module 3: Summary Hallucination Audit</h4>
+          <span>Spot Fabricated Metrics &amp; Drift</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MODULE 1: Signal vs Noise Triage -->
+    <section class="activity-section" id="mod-view-1">
+      <div class="activity-header">
+        <h3>Module 1: Identify What Belongs in an Executive Report Summary</h3>
+        <span class="activity-badge">Information Extraction</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.25rem;">
+        Before prompting an LLM to summarise a document, a Level 4 practitioner must define which information categories matter. Classify each item from the Q3 report into <strong>Core Performance Metric</strong>, <strong>Critical Risk / Action</strong>, or <strong>Omit (Low-Value Noise)</strong>.
+      </p>
+
+      <div class="fact-grid" id="fact-container">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- MODULE 2: Grounded Summarisation Prompt Builder -->
+    <section class="activity-section" id="mod-view-2" style="display: none;">
+      <div class="activity-header">
+        <h3>Module 2: Engineer a Deterministic Report Summarisation Prompt</h3>
+        <span class="activity-badge">Prompt Architecture</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+        A naive prompt like <em>"Summarise this report"</em> often omits financial figures or adds speculative advice. Configure the 4 critical summarisation controls below, then click <strong>Compile &amp; Run Summary Prompt</strong>.
+      </p>
+
+      <div class="workbench-card">
+        <div class="weak-prompt-banner">
+          <strong>⚠️ Vague Baseline Prompt (Uncontrolled Length &amp; Drift Risk):</strong>
+          <span>"Summarise this Q3 report for me."</span>
+        </div>
+
+        <div class="config-grid-4">
+          <div class="config-box">
+            <h5>1. Target Audience &amp; Focus</h5>
+            <p>Who is reading the summary and what decisions do they make?</p>
+            <select class="config-select" id="sel-aud" onchange="updateSummaryPreview()">
+              <option value="">-- Select Audience &amp; Focus --</option>
+              <option value="good">Executive Board &amp; IT Steering Group focusing on SLA performance, cost savings, and Q4 CapEx approval.</option>
+              <option value="bad">General social media followers looking for an inspiring company story.</option>
+            </select>
+          </div>
+
+          <div class="config-box">
+            <h5>2. Output Format &amp; Structure</h5>
+            <p>How should the extracted points be organised?</p>
+            <select class="config-select" id="sel-fmt" onchange="updateSummaryPreview()">
+              <option value="">-- Select Output Schema --</option>
+              <option value="good">3 structured sections: 'Key Gains' (2 bullets), 'Risks &amp; SLA Gaps' (2 bullets), and 'Q4 Budget Request' (1 bullet).</option>
+              <option value="bad">A single unstructured narrative paragraph with no headings or bullet points.</option>
+            </select>
+          </div>
+
+          <div class="config-box">
+            <h5>3. Length &amp; Precision Constraint</h5>
+            <p>How do we enforce conciseness while preserving exact numbers?</p>
+            <select class="config-select" id="sel-len" onchange="updateSummaryPreview()">
+              <option value="">-- Select Length &amp; Data Rule --</option>
+              <option value="good">Maximum 110 words total; preserve exact £ figures, percentages, and unit counts verbatim.</option>
+              <option value="bad">Write around 600 words and round all numbers to rough estimates.</option>
+            </select>
+          </div>
+
+          <div class="config-box">
+            <h5>4. Anti-Hallucination Grounding</h5>
+            <p>How do we prevent the LLM from inventing external recommendations?</p>
+            <select class="config-select" id="sel-gnd" onchange="updateSummaryPreview()">
+              <option value="">-- Select Grounding Guardrail --</option>
+              <option value="good">Use ONLY facts explicitly stated in the source report. Do NOT extrapolate Q4 projections or invent root causes.</option>
+              <option value="bad">Use industry benchmarks to estimate Q4 revenue growth and suggest extra hires.</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <button class="btn-compile-prompt" onclick="runSummaryPrompt()">▶ Compile &amp; Run Summary Prompt</button>
+          <span style="font-size: 0.75rem; color: #94A3B8;">Strict Source Grounding</span>
+        </div>
+
+        <div>
+          <label style="color: #38BDF8; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 0.35rem;">Compiled Summarisation Prompt:</label>
+          <div class="compiled-terminal" id="compiled-summary-prompt">// Select all 4 summarisation parameters above to build your prompt...</div>
+        </div>
+
+        <div id="sim-summary-wrapper" style="display: none;">
+          <label style="color: #34D399; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 0.35rem;">Generated Executive Brief (Verified Against Source):</label>
+          <div class="simulated-output-box" id="sim-summary-output"></div>
+        </div>
+      </div>
+
+      <div id="wb-summary-feedback" style="font-size: 0.85rem; font-weight: bold;"></div>
+    </section>
+
+    <!-- MODULE 3: AI Summary Hallucination & Distortion Audit -->
+    <section class="activity-section" id="mod-view-3" style="display: none;">
+      <div class="activity-header">
+        <h3>Module 3: Audit an AI-Generated Summary Against the Source Report</h3>
+        <span class="activity-badge">Verification &amp; QA</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+        An unverified AI tool generated the summary sentences below from the Q3 report. Compare each bullet against the Source Document above and click on the <strong>3 sentences that contain distorted metrics or hallucinated claims</strong>.
+      </p>
+
+      <div class="auditor-box">
+        <div class="auditor-instructions" id="audit-counter-text">
+          Distortions Flagged: 0 / 3 Inaccurate Claims Identified
+        </div>
+        <div id="audit-lines-list">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+      <div id="audit-feedback" style="font-size: 0.85rem; font-weight: bold;"></div>
+    </section>
+
+    <!-- Bottom Action & Navigation Banner -->
+    <section class="lab-footer">
+      <div class="lab-footer-text">
+        <h4>Completed the Report Summarisation Practical Lab?</h4>
+        <p id="footer-summary-status">Complete all 3 checkpoints above to unlock the next workshop activity.</p>
+      </div>
+      <div class="footer-btn-group">
+        <button class="btn-footer-reset" onclick="resetSummariserLab()">↺ Redo Lab</button>
+        <a href="next_task.html" class="btn-action-primary" id="btn-to-next">
+          <span>Proceed to Next Task</span>
+          <span style="font-size: 1.1rem;">➔</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const triageCategories = [
+      { key: "metric", label: "Core Performance Metric" },
+      { key: "risk", label: "Critical Risk / Action" },
+      { key: "noise", label: "Omit (Low-Value Noise)" }
+    ];
+
+    const reportFacts = [
+      {
+        id: "rf1",
+        title: "£6,200 Q4 CapEx request to replace 3 failed Birmingham scanners & add API retry logic",
+        desc: "Requires direct executive budget sign-off before November peak trading.",
+        correct: "risk"
+      },
+      {
+        id: "rf2",
+        title: "Staff summer social events and Manchester canteen refurbishments stayed on budget",
+        desc: "Routine facilities update with zero operational or SLA impact.",
+        correct: "noise"
+      },
+      {
+        id: "rf3",
+        title: "142,800 dispatches (+14% vs Q2) and £11,400 overtime saved via Power Automate",
+        desc: "Primary throughput and automation ROI figures demonstrating operational performance.",
+        correct: "metric"
+      },
+      {
+        id: "rf4",
+        title: "On-time dispatch SLA hit 97.4%, missing the 98.5% board target due to API throttling",
+        desc: "Highlights an SLA breach and technical bottleneck requiring engineering remediation.",
+        correct: "risk"
+      },
+      {
+        id: "rf5",
+        title: "Manual finance reconciliation reduced from 18 hours/week to 3.5 hours/week",
+        desc: "Quantifies direct efficiency gains from workflow automation.",
+        correct: "metric"
+      }
+    ];
+
+    const summaryAuditLines = [
+      {
+        id: "sl1",
+        text: "Throughput rose 14% in Q3 to 142,800 dispatches, while Power Automate cut reconciliation time from 18 to 3.5 hours weekly (£11,400 saved).",
+        isRisk: false,
+        reason: "Accurate: Every figure matches Section 1 of the source report verbatim."
+      },
+      {
+        id: "sl2",
+        text: "On-time dispatch SLA exceeded the 98.5% board target, reaching 99.2% across both Manchester and Birmingham hubs.",
+        isRisk: true,
+        reason: "HALLUCINATION: The report states SLA was 97.4% — narrowly BELOW the 98.5% target!"
+      },
+      {
+        id: "sl3",
+        text: "Two third-party courier webhook throttling incidents delayed 610 manifests by an average of 45 minutes.",
+        isRisk: false,
+        reason: "Accurate: Matches the incident details in Section 2 of the source report."
+      },
+      {
+        id: "sl4",
+        text: "Operations requests £16,200 in Q4 CapEx to replace 12 broken scanners and hire two full-time API engineers.",
+        isRisk: true,
+        reason: "DISTORTED METRIC: The actual request is £6,200 for 3 Birmingham scanners and an API retry queue — no hires were requested!"
+      },
+      {
+        id: "sl5",
+        text: "Based on Q3 trends, Q4 dispatch volume is guaranteed to reach 195,000 orders with zero further courier outages.",
+        isRisk: true,
+        reason: "UNSUPPORTED EXTRAPOLATION: The source report contains no Q4 volume forecast or outage guarantee."
+      }
+    ];
+
+    let userFactChoices = {};
+    let flaggedIds = new Set();
+    let moduleCompleted = { 1: false, 2: false, 3: false };
+
+    function initLab() {
+      renderFactTriage();
+      renderAuditList();
+      updateSummaryPreview();
+      updateOverallProgress();
+    }
+
+    function renderFactTriage() {
+      const container = document.getElementById("fact-container");
+      container.innerHTML = "";
+
+      reportFacts.forEach((fact, idx) => {
+        const row = document.createElement("div");
+        row.className = "fact-row";
+        row.id = "row-" + fact.id;
+
+        let chipsHtml = triageCategories.map(cat => {
+          return '<button class="triage-chip" id="btn-' + fact.id + '-' + cat.key + '" onclick="chooseFactCat(\'' + fact.id + '\', \'' + cat.key + '\')">' +
+                 cat.label + '</button>';
+        }).join("");
+
+        row.innerHTML =
+          '<div class="fact-text">' +
+            '<strong>' + (idx + 1) + '. ' + fact.title + '</strong>' +
+            '<p>' + fact.desc + '</p>' +
+          '</div>' +
+          '<div class="btn-chip-group">' +
+            chipsHtml +
+          '</div>';
+        container.appendChild(row);
+      });
+    }
+
+    function chooseFactCat(factId, chosenKey) {
+      userFactChoices[factId] = chosenKey;
+      const target = reportFacts.find(f => f.id === factId);
+      const row = document.getElementById("row-" + factId);
+
+      triageCategories.forEach(cat => {
+        document.getElementById("btn-" + factId + "-" + cat.key).classList.remove("selected");
+      });
+      document.getElementById("btn-" + factId + "-" + chosenKey).classList.add("selected");
+
+      if (chosenKey === target.correct) {
+        row.classList.remove("matched-wrong");
+        row.classList.add("matched-correct");
+      } else {
+        row.classList.remove("matched-correct");
+        row.classList.add("matched-wrong");
+      }
+
+      const allRight = reportFacts.every(f => userFactChoices[f.id] === f.correct);
+      moduleCompleted[1] = allRight;
+      updateCheckpointUI(1, allRight);
+      updateOverallProgress();
+    }
+
+    function getSelectText(id) {
+      const el = document.getElementById(id);
+      if (!el || el.selectedIndex <= 0) return "[UNCONFIGURED]";
+      return el.options[el.selectedIndex].text;
+    }
+
+    function updateSummaryPreview() {
+      const aud = getSelectText("sel-aud");
+      const fmt = getSelectText("sel-fmt");
+      const len = getSelectText("sel-len");
+      const gnd = getSelectText("sel-gnd");
+
+      document.getElementById("compiled-summary-prompt").innerText =
+        "### REPORT SUMMARISATION PROMPT SPECIFICATION ###\n" +
+        "GOAL:        Summarise the attached Q3 Regional Logistics & Automation Report.\n" +
+        "AUDIENCE:    " + aud + "\n" +
+        "FORMAT:      " + fmt + "\n" +
+        "CONSTRAINTS: " + len + "\n" +
+        "GROUNDING:   " + gnd + "\n" +
+        "-------------------------------------------------\n" +
+        "SOURCE DOCUMENT: [Q3_Logistics_Automation_Report.txt]";
+    }
+
+    function runSummaryPrompt() {
+      const ids = ["sel-aud", "sel-fmt", "sel-len", "sel-gnd"];
+      const allChosen = ids.every(id => document.getElementById(id).value !== "");
+      const allGood = ids.every(id => document.getElementById(id).value === "good");
+      const fb = document.getElementById("wb-summary-feedback");
+      const wrap = document.getElementById("sim-summary-wrapper");
+      const out = document.getElementById("sim-summary-output");
+
+      if (!allChosen) {
+        fb.style.color = "#991B1B";
+        fb.innerText = "⚠️ Incomplete Configuration: Please select an option in all 4 summarisation controls first.";
+        wrap.style.display = "none";
+        return;
+      }
+
+      wrap.style.display = "block";
+
+      if (allGood) {
+        out.innerText =
+          "Key Gains:\n" +
+          "• Processed 142,800 dispatches in Q3 (+14% vs Q2) across Manchester and Birmingham.\n" +
+          "• Automated invoice matching cut weekly reconciliation from 18 to 3.5 hours, saving £11,400.\n\n" +
+          "Risks & SLA Gaps:\n" +
+          "• On-time dispatch SLA reached 97.4% (below the 98.5% target) after two courier API throttling incidents delayed 610 manifests by 45 minutes.\n" +
+          "• Three Birmingham warehouse scanners failed firmware updates ahead of November peak trading.\n\n" +
+          "Q4 Budget Request:\n" +
+          "• £6,200 CapEx requested to replace the 3 Birmingham scanners and build an API retry queue.";
+
+        fb.style.color = "#166534";
+        fb.innerText = "✓ Checkpoint 2 Complete: Grounded executive summary generated (94 words, 100% factual fidelity).";
+        moduleCompleted[2] = true;
+        updateCheckpointUI(2, true);
+      } else {
+        out.innerText =
+          "[WARNING: UNGROUNDED / BLOATED SUMMARY]\n" +
+          "Your configuration permitted speculative estimates or omitted structural schema constraints, causing the model to drop key figures and invent unverified Q4 projections.";
+        fb.style.color = "#991B1B";
+        fb.innerText = "⚠️ Suboptimal Prompt Controls: Review your dropdowns to enforce strict source grounding, exact figures, and structured bullets.";
+        moduleCompleted[2] = false;
+        updateCheckpointUI(2, false);
+      }
+
+      updateOverallProgress();
+    }
+
+    function renderAuditList() {
+      const container = document.getElementById("audit-lines-list");
+      container.innerHTML = "";
+
+      summaryAuditLines.forEach(line => {
+        const div = document.createElement("div");
+        div.className = "audit-line";
+        div.id = "sline-" + line.id;
+        div.onclick = function() { inspectSummaryLine(line.id); };
+
+        div.innerHTML =
+          '<div>' +
+            '<span>• ' + line.text + '</span>' +
+            '<span class="audit-reason" id="sreason-' + line.id + '" style="display:none;">' + line.reason + '</span>' +
+          '</div>' +
+          '<span class="audit-badge" id="sbadge-' + line.id + '">Verify Claim</span>';
+
+        container.appendChild(div);
+      });
+    }
+
+    function inspectSummaryLine(lineId) {
+      const item = summaryAuditLines.find(l => l.id === lineId);
+      const el = document.getElementById("sline-" + lineId);
+      const reasonEl = document.getElementById("sreason-" + lineId);
+      const badgeEl = document.getElementById("sbadge-" + lineId);
+
+      reasonEl.style.display = "block";
+
+      if (item.isRisk) {
+        el.classList.add("flagged-risk");
+        badgeEl.innerText = "⚠️ Distortion Flagged";
+        flaggedIds.add(lineId);
+      } else {
+        el.classList.add("flagged-safe");
+        badgeEl.innerText = "✓ Verified Accurate";
+      }
+
+      const count = flaggedIds.size;
+      document.getElementById("audit-counter-text").innerText = "Distortions Flagged: " + count + " / 3 Inaccurate Claims Identified";
+
+      if (count === 3) {
+        moduleCompleted[3] = true;
+        updateCheckpointUI(3, true);
+        const fb = document.getElementById("audit-feedback");
+        fb.style.color = "#166534";
+        fb.innerText = "✓ Checkpoint 3 Complete: You caught all 3 metric distortions and unsupported Q4 extrapolations!";
+      }
+      updateOverallProgress();
+    }
+
+    function updateCheckpointUI(num, isDone) {
+      document.getElementById("badge-mod-" + num).innerText = isDone ? "✓" : String(num);
+      document.getElementById("req-chk-" + num).innerText = isDone ? "✓" : String(num);
+      document.getElementById("tab-mod-" + num).classList.toggle("done", isDone);
+      document.getElementById("req-box-" + num).classList.toggle("completed", isDone);
+    }
+
+    function switchModule(modNum) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById("mod-view-" + i).style.display = (i === modNum) ? "block" : "none";
+        document.getElementById("tab-mod-" + i).classList.toggle("active", i === modNum);
+      }
+    }
+
+    function updateOverallProgress() {
+      const doneCount = Object.values(moduleCompleted).filter(Boolean).length;
+      document.getElementById("progress-text").innerText = doneCount + " / 3 Checkpoints Complete";
+
+      const pill = document.getElementById("checklist-overall-pill");
+      pill.innerText = doneCount + " of 3 Checkpoints Completed";
+      pill.classList.toggle("completed", doneCount === 3);
+
+      const nextBtn = document.getElementById("btn-to-next");
+      const footerStatus = document.getElementById("footer-summary-status");
+
+      if (doneCount === 3) {
+        footerStatus.innerText = "🎉 All Report Summarisation checkpoints mastered! Ready for the next workshop activity.";
+        nextBtn.style.animation = "pulse 1.5s infinite";
+      } else {
+        footerStatus.innerText = "Complete all 3 checkpoints above to unlock the next workshop activity.";
+        nextBtn.style.animation = "none";
+      }
+    }
+
+    function resetSummariserLab() {
+      if (confirm("Reset the Report Summarisation Practical Lab?\n\nThis will clear all your selections and audit flags.")) {
+        userFactChoices = {};
+        flaggedIds = new Set();
+        moduleCompleted = { 1: false, 2: false, 3: false };
+
+        renderFactTriage();
+        renderAuditList();
+        ["sel-aud", "sel-fmt", "sel-len", "sel-gnd"].forEach(id => {
+          document.getElementById(id).selectedIndex = 0;
+        });
+        updateSummaryPreview();
+        document.getElementById("sim-summary-wrapper").style.display = "none";
+        document.getElementById("wb-summary-feedback").innerText = "";
+        document.getElementById("audit-counter-text").innerText = "Distortions Flagged: 0 / 3 Inaccurate Claims Identified";
+        document.getElementById("audit-feedback").innerText = "";
+
+        for (let i = 1; i <= 3; i++) {
+          updateCheckpointUI(i, false);
+        }
+        switchModule(1);
+        updateOverallProgress();
+      }
+    }
+
+    initLab();
+  </script>
+</body>
+</html>
