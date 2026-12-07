@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COPA | Topic 4: Common Prompting Techniques — Practical Lab</title>
-  <link rel="stylesheet" href="prompting_techniques.css">
+  <link rel="stylesheet" href="prompting_techniques-v2.css">
 </head>
 <body>
 
@@ -256,36 +256,49 @@
       { key: "persona", label: "Persona-Based" }
     ];
 
+    const techniqueNames = {
+      zeroshot: "Zero-Shot Prompting",
+      fewshot: "Few-Shot Prompting",
+      cot: "Chain-of-Thought Prompting",
+      iterative: "Iterative Prompting",
+      persona: "Persona-Based Prompting"
+    };
+
     const snippetItems = [
       {
         id: "s1",
         code: 'Example 1: "Server down" -> {"Priority": "P1", "Team": "Infra"} | Example 2: "Password reset" -> {"Priority": "P3", "Team": "Helpdesk"} | Now classify: "VPN timeout"',
         desc: "Supplies labelled input-output pairs inside the prompt to enforce exact JSON formatting and classification logic.",
-        correct: "fewshot"
+        correct: "fewshot",
+        why: "It embeds concrete Input -> Output demonstration pairs (Example 1 & Example 2) directly in the prompt so the model mimics the exact JSON schema and routing pattern without guessing."
       },
       {
         id: "s2",
         code: '"You are a Senior UK GDPR Data Protection Officer reviewing a new vendor privacy notice for a retail bank."',
         desc: "Establishes a specialist domain identity, regulatory mindset, and professional vocabulary.",
-        correct: "persona"
+        correct: "persona",
+        why: "It assigns a specific professional role ('Senior UK GDPR Data Protection Officer') and organisational context, steering the model's analytical lens, terminology, and compliance focus."
       },
       {
         id: "s3",
         code: '"Translate the following French customer feedback into British English: \'La livraison était très rapide.\'"',
         desc: "Executes a direct, unambiguous instruction relying solely on pre-trained model weights with zero examples.",
-        correct: "zeroshot"
+        correct: "zeroshot",
+        why: "It issues a direct task instruction with zero prior examples, step-by-step reasoning prompts, or role framing—relying purely on the LLM's pre-trained language capabilities."
       },
       {
         id: "s4",
         code: '"Before giving a final approval verdict, think step-by-step: 1) Calculate total invoice net value, 2) Compare against PO limit, 3) Identify any discrepancy."',
         desc: "Forces explicit intermediate reasoning steps before committing to a final decision.",
-        correct: "cot"
+        correct: "cot",
+        why: "It explicitly instructs the model to 'think step-by-step' and break down intermediate calculations and rule checks before outputting its final verdict."
       },
       {
         id: "s5",
         code: '"v1 failed on missing dates -> v2 added \'Return NULL if date absent\' -> v3 added delimiter tags after testing 20 edge-case invoices."',
         desc: "Systematically refines prompt boundaries across test runs based on observed failure modes.",
-        correct: "iterative"
+        correct: "iterative",
+        why: "It demonstrates progressive version-controlled refinement (v1 -> v2 -> v3), diagnosing real edge-case failure modes and tightening guardrails across test cycles."
       }
     ];
 
@@ -294,31 +307,36 @@
         id: "u1",
         title: "Multi-clause compliance audit comparing a supplier contract against 4 internal SLA rules",
         desc: "Single-pass guessing causes logic errors; reviewers also need an auditable trace of how each rule was checked.",
-        correct: "cot"
+        correct: "cot",
+        why: "Multi-clause policy audits require sequential rule evaluation. Chain-of-Thought prevents premature jumps to conclusions and produces an auditable reasoning trace for Human-in-the-Loop reviewers."
       },
       {
         id: "u2",
         title: "Feeding an AI Builder output directly into a strict Power Automate 'Parse JSON' schema",
         desc: "Zero-shot outputs keep adding markdown fences or varying key names, breaking the automated cloud flow.",
-        correct: "fewshot"
+        correct: "fewshot",
+        why: "Supplying 2–5 exact Input -> Output JSON examples anchors key names, data types, and formatting boundaries far more reliably than abstract instructions alone."
       },
       {
         id: "u3",
         title: "Quickly translating short internal staff announcements or summarising a clear 3-line email",
         desc: "Low-risk, well-defined task where extra examples waste context tokens and add unnecessary latency.",
-        correct: "zeroshot"
+        correct: "zeroshot",
+        why: "For straightforward, unambiguous tasks where standard model training already excels, Zero-Shot keeps token usage low, reduces latency, and avoids unnecessary prompt bloat."
       },
       {
         id: "u4",
         title: "Explaining complex cloud architecture risks to non-technical Board Directors",
         desc: "Requires translating technical jargon into commercial risk language tailored to executive literacy.",
-        correct: "persona"
+        correct: "persona",
+        why: "Assigning an executive advisor or enterprise architect persona tailored to Board-level communication shifts vocabulary away from low-level code toward commercial risk and governance."
       },
       {
         id: "u5",
         title: "Hardening a prototype prompt after discovering it hallucinates when optional form fields are blank",
         desc: "Requires diagnosing edge-case test failures and tightening negative constraints across successive versions.",
-        correct: "iterative"
+        correct: "iterative",
+        why: "Production readiness requires testing prompts against messy real-world edge cases (like blank fields) and iteratively tightening fallback rules until failure rates drop to zero."
       }
     ];
 
@@ -355,6 +373,7 @@
           '<div class="triage-text">' +
             headerBlock +
             '<p>' + item.desc + '</p>' +
+            '<div class="triage-feedback" id="fb-' + item.id + '"></div>' +
           '</div>' +
           '<div class="btn-chip-group">' +
             chipsHtml +
@@ -370,6 +389,7 @@
       stateObj[itemId] = chosenKey;
       const target = items.find(i => i.id === itemId);
       const row = document.getElementById("row-" + itemId);
+      const fbEl = document.getElementById("fb-" + itemId);
 
       techniques.forEach(t => {
         document.getElementById("btn-" + itemId + "-" + t.key).classList.remove("selected");
@@ -379,9 +399,13 @@
       if (chosenKey === target.correct) {
         row.classList.remove("matched-wrong");
         row.classList.add("matched-correct");
+        fbEl.className = "triage-feedback correct";
+        fbEl.innerHTML = "<strong>✓ Correct (" + techniqueNames[target.correct] + "):</strong> " + target.why;
       } else {
         row.classList.remove("matched-correct");
         row.classList.add("matched-wrong");
+        fbEl.className = "triage-feedback incorrect";
+        fbEl.innerHTML = "<strong>✗ Not quite (" + techniqueNames[chosenKey] + "):</strong> Re-read the clue—look for whether this relies on examples, step-by-step reasoning, role framing, versioned fixes, or a direct single instruction.";
       }
 
       const allRight = items.every(i => stateObj[i.id] === i.correct);
@@ -435,7 +459,7 @@
           '  "Reason": "Claim exceeds £50.00 policy limit by £18.00; route to Line Manager approval."\n' +
           '}';
         fb.style.color = "#166534";
-        fb.innerText = "✓ Checkpoint 3 Complete: Iteration v4 passed! Persona, Chain-of-Thought, and Few-Shot JSON schema eliminated all failure modes.";
+        fb.innerHTML = "✓ Checkpoint 3 Complete: Why this works — Persona enforces strict financial compliance standards, Chain-of-Thought forces step-by-step threshold maths (£68 vs £50 cap), and Few-Shot guarantees valid JSON keys for Power Automate.";
         moduleCompleted[3] = true;
         updateCheckpointUI(3, true);
       } else {
@@ -443,7 +467,7 @@
           "[PARSE JSON ERROR IN POWER AUTOMATE]\n" +
           "Sure! That dinner looks great and £68 sounds totally fine to me! Have a wonderful week!";
         fb.style.color = "#991B1B";
-        fb.innerText = "⚠️ Iteration Failed: Conversational filler and missing policy checks broke downstream JSON parsing.";
+        fb.innerHTML = "⚠️ Iteration Failed: Why it failed — Without an auditor persona, explicit step-by-step cap checks, and Few-Shot JSON examples, the model defaults to casual conversational approval that crashes downstream JSON parsers.";
         moduleCompleted[3] = false;
         updateCheckpointUI(3, false);
       }
