@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPA | Topic 4: Common Prompting Techniques — Practical Lab</title>
+  <link rel="stylesheet" href="prompting_techniques.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <h1>Topic 4: Common Prompting Techniques — Practical Lab</h1>
+      <p>COPA Level 4 AI &amp; Automation Practitioner | Zero-Shot, Few-Shot, Chain-of-Thought, Iterative &amp; Persona Prompting</p>
+    </div>
+    <div class="header-actions">
+      <div class="score-badge">Mastery Progress: <strong id="progress-text">0 / 3 Checkpoints</strong></div>
+      <button class="btn-header-reset" onclick="resetTechniquesLab()">↺ Reset Activity</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero Briefing Banner -->
+    <section class="hero-banner">
+      <div>
+        <h2>Selecting &amp; Applying Prompting Patterns for Enterprise Automation</h2>
+        <p>
+          Compare <strong>Zero-Shot</strong>, <strong>Few-Shot</strong>, <strong>Chain-of-Thought</strong>, <strong>Iterative</strong>, and <strong>Persona-Based</strong> prompting, and evaluate when each technique solves real workplace automation bottlenecks.
+        </p>
+      </div>
+      <div style="text-align: right; font-size: 0.8rem; color: #64748B;">
+        <span>Apprenticeship Alignment:</span><br>
+        <strong style="color: var(--copa-navy); font-size: 1rem;">Level 4 AI Practitioner (K6 &amp; S7)</strong>
+      </div>
+    </section>
+
+    <!-- Task Overview & What Must Be Completed -->
+    <section class="task-overview-card">
+      <div class="overview-header">
+        <div class="overview-title">
+          <span class="overview-icon">🧠</span>
+          <div>
+            <h3>Task Overview &amp; What Must Be Completed</h3>
+            <p>Review the 5 core prompting patterns below, then complete all 3 Level 4 practical checkpoints.</p>
+          </div>
+        </div>
+        <div class="overview-status-pill" id="checklist-overall-pill">
+          0 of 3 Checkpoints Completed
+        </div>
+      </div>
+
+      <div class="requirements-grid">
+        <!-- Checkpoint 1 -->
+        <div class="req-item" id="req-box-1" onclick="switchModule(1)">
+          <div class="req-checkbox" id="req-chk-1">1</div>
+          <div class="req-content">
+            <h4>1. Technique Pattern Recognition</h4>
+            <p>Inspect 6 real prompt snippets and identify which prompting technique each example demonstrates.</p>
+            <span class="req-tag">Module 1 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 2 -->
+        <div class="req-item" id="req-box-2" onclick="switchModule(2)">
+          <div class="req-checkbox" id="req-chk-2">2</div>
+          <div class="req-content">
+            <h4>2. When to Use Which Technique</h4>
+            <p>Match 6 workplace automation scenarios to the most appropriate prompting strategy.</p>
+            <span class="req-tag">Module 2 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 3 -->
+        <div class="req-item" id="req-box-3" onclick="switchModule(3)">
+          <div class="req-checkbox" id="req-chk-3">3</div>
+          <div class="req-content">
+            <h4>3. Iterative Prompt Upgrade Lab</h4>
+            <p>Evolve a failing Zero-Shot prompt into a production-ready workflow using Persona, Few-Shot &amp; CoT.</p>
+            <span class="req-tag">Module 3 Task</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reference Strip -->
+    <section class="reference-strip">
+      <h3>Quick Reference: The 5 Core Prompting Techniques</h3>
+      <div class="tech-cards-5">
+        <div class="tech-mini-card">
+          <h4>1. Zero-Shot</h4>
+          <p>Direct instruction with no examples. Best for simple, unambiguous tasks (translation, basic summaries).</p>
+        </div>
+        <div class="tech-mini-card">
+          <h4>2. Few-Shot</h4>
+          <p>Provides 2–5 Input &rarr; Output examples to enforce strict JSON/CSV schemas and edge-case rules.</p>
+        </div>
+        <div class="tech-mini-card">
+          <h4>3. Chain-of-Thought</h4>
+          <p>Instructs step-by-step reasoning before concluding. Best for multi-step logic, maths &amp; policy audits.</p>
+        </div>
+        <div class="tech-mini-card">
+          <h4>4. Iterative</h4>
+          <p>Refining prompts across test cycles by diagnosing edge-case failures and tightening constraints.</p>
+        </div>
+        <div class="tech-mini-card">
+          <h4>5. Persona-Based</h4>
+          <p>Assigns a domain role &amp; audience lens (e.g., ISO Auditor) to shape register, depth, and focus.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation Tabs -->
+    <nav class="module-nav">
+      <div class="nav-card active" id="tab-mod-1" onclick="switchModule(1)">
+        <div class="nav-num" id="badge-mod-1">1</div>
+        <div class="nav-text">
+          <h4>Module 1: Pattern Recognition</h4>
+          <span>Identify Techniques in Action</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-2" onclick="switchModule(2)">
+        <div class="nav-num" id="badge-mod-2">2</div>
+        <div class="nav-text">
+          <h4>Module 2: Use-Case Selection</h4>
+          <span>When Each Technique Is Useful</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-3" onclick="switchModule(3)">
+        <div class="nav-num" id="badge-mod-3">3</div>
+        <div class="nav-text">
+          <h4>Module 3: Iterative Refinement Lab</h4>
+          <span>Upgrade a Failing Workflow Prompt</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MODULE 1: Identify the Prompting Technique -->
+    <section class="activity-section" id="mod-view-1">
+      <div class="activity-header">
+        <h3>Module 1: Classify Prompting Techniques from Live Prompt Snippets</h3>
+        <span class="activity-badge">Pattern Recognition</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.25rem;">
+        Examine each workplace prompt excerpt below and select the primary prompting technique being used.
+      </p>
+
+      <div class="matrix-grid" id="mod1-container">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- MODULE 2: When Each Technique Is Useful -->
+    <section class="activity-section" id="mod-view-2" style="display: none;">
+      <div class="activity-header">
+        <h3>Module 2: Match Operational Scenarios to the Optimal Prompting Technique</h3>
+        <span class="activity-badge">Applied Architecture</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.25rem;">
+        Read each Level 4 AI &amp; Automation Practitioner scenario below and choose which prompting technique is most useful for solving the problem reliably.
+      </p>
+
+      <div class="matrix-grid" id="mod2-container">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- MODULE 3: Iterative Refinement Lab -->
+    <section class="activity-section" id="mod-view-3" style="display: none;">
+      <div class="activity-header">
+        <h3>Module 3: Iterative Prompting Lab — Evolving a Support Triage Flow</h3>
+        <span class="activity-badge">Iterative Engineering</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+        Your initial Zero-Shot prompt (<em>"Check if this expense claim is valid"</em>) failed in Power Automate because it missed receipt thresholds and broke JSON parsing. Apply 3 iterative upgrades below, then click <strong>Compile &amp; Run Iteration v4</strong>.
+      </p>
+
+      <div class="workbench-card">
+        <div class="iteration-steps">
+          <div class="iter-card">
+            <h5>Iteration 1: Add Persona</h5>
+            <p>Anchor the domain lens and compliance posture for expense auditing.</p>
+            <select class="iter-select" id="iter-persona" onchange="updateIterPreview()">
+              <option value="">-- Select Persona Upgrade --</option>
+              <option value="good">Act as a Senior UK Corporate Finance Auditor enforcing HMRC &amp; company travel policy.</option>
+              <option value="bad">Act as a friendly travel blogger encouraging staff to enjoy business trips.</option>
+            </select>
+          </div>
+
+          <div class="iter-card">
+            <h5>Iteration 2: Add Chain-of-Thought</h5>
+            <p>Prevent logic jumps when checking receipt rules, VAT, and £50 meal caps.</p>
+            <select class="iter-select" id="iter-cot" onchange="updateIterPreview()">
+              <option value="">-- Select Reasoning Upgrade --</option>
+              <option value="good">Evaluate step-by-step: (1) Verify VAT receipt attached, (2) Check amount vs £50 cap, (3) State rule pass/fail before final decision.</option>
+              <option value="bad">Immediately guess Approved or Rejected in one word without checking individual rules.</option>
+            </select>
+          </div>
+
+          <div class="iter-card">
+            <h5>Iteration 3: Add Few-Shot Schema</h5>
+            <p>Eliminate Power Automate Parse JSON crashes with strict examples.</p>
+            <select class="iter-select" id="iter-fewshot" onchange="updateIterPreview()">
+              <option value="">-- Select Schema Upgrade --</option>
+              <option value="good">Include 2 Input &rarr; Output examples showing exact raw JSON keys: {"Status":"Pass|Fail","Reason":"..."}.</option>
+              <option value="bad">Include no examples and let the model write a conversational email reply.</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <button class="btn-compile-prompt" onclick="runIterativeTest()">▶ Compile &amp; Run Iteration v4</button>
+          <span style="font-size: 0.75rem; color: #94A3B8;">Production Workflow: Power Automate Expense Audit</span>
+        </div>
+
+        <div>
+          <label style="color: #38BDF8; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 0.35rem;">Compiled Production Prompt (Iteration v4):</label>
+          <div class="compiled-terminal" id="iter-prompt-preview">// Configure all 3 iterative upgrades above to assemble v4...</div>
+        </div>
+
+        <div id="iter-result-wrapper" style="display: none;">
+          <label style="color: #34D399; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 0.35rem;">Simulated Power Automate JSON Output:</label>
+          <div class="simulated-output-box" id="iter-model-output"></div>
+        </div>
+      </div>
+
+      <div id="iter-feedback" style="font-size: 0.85rem; font-weight: bold;"></div>
+    </section>
+
+    <!-- Bottom Action & Navigation Banner -->
+    <section class="lab-footer">
+      <div class="lab-footer-text">
+        <h4>Completed Topic 4: Common Prompting Techniques?</h4>
+        <p id="footer-summary-status">Complete all 3 checkpoints above to unlock the next workshop activity.</p>
+      </div>
+      <div class="footer-btn-group">
+        <button class="btn-footer-reset" onclick="resetTechniquesLab()">↺ Redo Lab</button>
+        <a href="next_task.html" class="btn-action-primary" id="btn-to-next">
+          <span>Proceed to Next Task</span>
+          <span style="font-size: 1.1rem;">➔</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const techniques = [
+      { key: "zeroshot", label: "Zero-Shot" },
+      { key: "fewshot", label: "Few-Shot" },
+      { key: "cot", label: "Chain-of-Thought" },
+      { key: "iterative", label: "Iterative" },
+      { key: "persona", label: "Persona-Based" }
+    ];
+
+    const snippetItems = [
+      {
+        id: "s1",
+        code: 'Example 1: "Server down" -> {"Priority": "P1", "Team": "Infra"} | Example 2: "Password reset" -> {"Priority": "P3", "Team": "Helpdesk"} | Now classify: "VPN timeout"',
+        desc: "Supplies labelled input-output pairs inside the prompt to enforce exact JSON formatting and classification logic.",
+        correct: "fewshot"
+      },
+      {
+        id: "s2",
+        code: '"You are a Senior UK GDPR Data Protection Officer reviewing a new vendor privacy notice for a retail bank."',
+        desc: "Establishes a specialist domain identity, regulatory mindset, and professional vocabulary.",
+        correct: "persona"
+      },
+      {
+        id: "s3",
+        code: '"Translate the following French customer feedback into British English: \'La livraison était très rapide.\'"',
+        desc: "Executes a direct, unambiguous instruction relying solely on pre-trained model weights with zero examples.",
+        correct: "zeroshot"
+      },
+      {
+        id: "s4",
+        code: '"Before giving a final approval verdict, think step-by-step: 1) Calculate total invoice net value, 2) Compare against PO limit, 3) Identify any discrepancy."',
+        desc: "Forces explicit intermediate reasoning steps before committing to a final decision.",
+        correct: "cot"
+      },
+      {
+        id: "s5",
+        code: '"v1 failed on missing dates -> v2 added \'Return NULL if date absent\' -> v3 added delimiter tags after testing 20 edge-case invoices."',
+        desc: "Systematically refines prompt boundaries across test runs based on observed failure modes.",
+        correct: "iterative"
+      }
+    ];
+
+    const scenarioItems = [
+      {
+        id: "u1",
+        title: "Multi-clause compliance audit comparing a supplier contract against 4 internal SLA rules",
+        desc: "Single-pass guessing causes logic errors; reviewers also need an auditable trace of how each rule was checked.",
+        correct: "cot"
+      },
+      {
+        id: "u2",
+        title: "Feeding an AI Builder output directly into a strict Power Automate 'Parse JSON' schema",
+        desc: "Zero-shot outputs keep adding markdown fences or varying key names, breaking the automated cloud flow.",
+        correct: "fewshot"
+      },
+      {
+        id: "u3",
+        title: "Quickly translating short internal staff announcements or summarising a clear 3-line email",
+        desc: "Low-risk, well-defined task where extra examples waste context tokens and add unnecessary latency.",
+        correct: "zeroshot"
+      },
+      {
+        id: "u4",
+        title: "Explaining complex cloud architecture risks to non-technical Board Directors",
+        desc: "Requires translating technical jargon into commercial risk language tailored to executive literacy.",
+        correct: "persona"
+      },
+      {
+        id: "u5",
+        title: "Hardening a prototype prompt after discovering it hallucinates when optional form fields are blank",
+        desc: "Requires diagnosing edge-case test failures and tightening negative constraints across successive versions.",
+        correct: "iterative"
+      }
+    ];
+
+    let mod1Choices = {};
+    let mod2Choices = {};
+    let moduleCompleted = { 1: false, 2: false, 3: false };
+
+    function initLab() {
+      renderTriageList("mod1-container", snippetItems, mod1Choices, 1, true);
+      renderTriageList("mod2-container", scenarioItems, mod2Choices, 2, false);
+      updateIterPreview();
+      updateOverallProgress();
+    }
+
+    function renderTriageList(containerId, items, stateObj, modNum, isCode) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "triage-row";
+        row.id = "row-" + item.id;
+
+        let chipsHtml = techniques.map(t => {
+          return '<button class="tech-chip" id="btn-' + item.id + '-' + t.key + '" onclick="selectTechnique(\'' + item.id + '\', \'' + t.key + '\', ' + modNum + ')">' +
+                 t.label + '</button>';
+        }).join("");
+
+        let headerBlock = isCode
+          ? '<strong>Snippet ' + (idx + 1) + ':</strong><code>' + item.code + '</code>'
+          : '<strong>' + (idx + 1) + '. ' + item.title + '</strong>';
+
+        row.innerHTML =
+          '<div class="triage-text">' +
+            headerBlock +
+            '<p>' + item.desc + '</p>' +
+          '</div>' +
+          '<div class="btn-chip-group">' +
+            chipsHtml +
+          '</div>';
+        container.appendChild(row);
+      });
+    }
+
+    function selectTechnique(itemId, chosenKey, modNum) {
+      const items = modNum === 1 ? snippetItems : scenarioItems;
+      const stateObj = modNum === 1 ? mod1Choices : mod2Choices;
+
+      stateObj[itemId] = chosenKey;
+      const target = items.find(i => i.id === itemId);
+      const row = document.getElementById("row-" + itemId);
+
+      techniques.forEach(t => {
+        document.getElementById("btn-" + itemId + "-" + t.key).classList.remove("selected");
+      });
+      document.getElementById("btn-" + itemId + "-" + chosenKey).classList.add("selected");
+
+      if (chosenKey === target.correct) {
+        row.classList.remove("matched-wrong");
+        row.classList.add("matched-correct");
+      } else {
+        row.classList.remove("matched-correct");
+        row.classList.add("matched-wrong");
+      }
+
+      const allRight = items.every(i => stateObj[i.id] === i.correct);
+      moduleCompleted[modNum] = allRight;
+      updateCheckpointUI(modNum, allRight);
+      updateOverallProgress();
+    }
+
+    function getSelectText(id) {
+      const el = document.getElementById(id);
+      if (!el || el.selectedIndex <= 0) return "[PENDING ITERATION]";
+      return el.options[el.selectedIndex].text;
+    }
+
+    function updateIterPreview() {
+      const p = getSelectText("iter-persona");
+      const c = getSelectText("iter-cot");
+      const f = getSelectText("iter-fewshot");
+
+      document.getElementById("iter-prompt-preview").innerText =
+        "### EXPENSE AUDIT PROMPT — ITERATION v4 ###\n" +
+        "PERSONA:          " + p + "\n" +
+        "CHAIN-OF-THOUGHT: " + c + "\n" +
+        "FEW-SHOT SCHEMA:  " + f + "\n" +
+        "-------------------------------------------\n" +
+        "LIVE CLAIM PAYLOAD: {Item: 'Client Dinner', Amount: '£68.00', ReceiptAttached: true}";
+    }
+
+    function runIterativeTest() {
+      const ids = ["iter-persona", "iter-cot", "iter-fewshot"];
+      const allChosen = ids.every(id => document.getElementById(id).value !== "");
+      const allGood = ids.every(id => document.getElementById(id).value === "good");
+      const fb = document.getElementById("iter-feedback");
+      const wrap = document.getElementById("iter-result-wrapper");
+      const out = document.getElementById("iter-model-output");
+
+      if (!allChosen) {
+        fb.style.color = "#991B1B";
+        fb.innerText = "⚠️ Incomplete Iteration: Please configure all 3 refinement upgrades before testing v4.";
+        wrap.style.display = "none";
+        return;
+      }
+
+      wrap.style.display = "block";
+
+      if (allGood) {
+        out.innerText =
+          '{\n' +
+          '  "ReasoningTrace": "1) VAT receipt verified (true). 2) Amount £68.00 exceeds £50.00 single-meal cap by £18.00. 3) Escalation required.",\n' +
+          '  "Status": "Fail",\n' +
+          '  "Reason": "Claim exceeds £50.00 policy limit by £18.00; route to Line Manager approval."\n' +
+          '}';
+        fb.style.color = "#166534";
+        fb.innerText = "✓ Checkpoint 3 Complete: Iteration v4 passed! Persona, Chain-of-Thought, and Few-Shot JSON schema eliminated all failure modes.";
+        moduleCompleted[3] = true;
+        updateCheckpointUI(3, true);
+      } else {
+        out.innerText =
+          "[PARSE JSON ERROR IN POWER AUTOMATE]\n" +
+          "Sure! That dinner looks great and £68 sounds totally fine to me! Have a wonderful week!";
+        fb.style.color = "#991B1B";
+        fb.innerText = "⚠️ Iteration Failed: Conversational filler and missing policy checks broke downstream JSON parsing.";
+        moduleCompleted[3] = false;
+        updateCheckpointUI(3, false);
+      }
+
+      updateOverallProgress();
+    }
+
+    function updateCheckpointUI(num, isDone) {
+      document.getElementById("badge-mod-" + num).innerText = isDone ? "✓" : String(num);
+      document.getElementById("req-chk-" + num).innerText = isDone ? "✓" : String(num);
+      document.getElementById("tab-mod-" + num).classList.toggle("done", isDone);
+      document.getElementById("req-box-" + num).classList.toggle("completed", isDone);
+    }
+
+    function switchModule(modNum) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById("mod-view-" + i).style.display = (i === modNum) ? "block" : "none";
+        document.getElementById("tab-mod-" + i).classList.toggle("active", i === modNum);
+      }
+    }
+
+    function updateOverallProgress() {
+      const doneCount = Object.values(moduleCompleted).filter(Boolean).length;
+      document.getElementById("progress-text").innerText = doneCount + " / 3 Checkpoints Complete";
+
+      const pill = document.getElementById("checklist-overall-pill");
+      pill.innerText = doneCount + " of 3 Checkpoints Completed";
+      pill.classList.toggle("completed", doneCount === 3);
+
+      const nextBtn = document.getElementById("btn-to-next");
+      const footerStatus = document.getElementById("footer-summary-status");
+
+      if (doneCount === 3) {
+        footerStatus.innerText = "🎉 All Topic 4 Prompting Techniques checkpoints mastered! Ready for the next activity.";
+        nextBtn.style.animation = "pulse 1.5s infinite";
+      } else {
+        footerStatus.innerText = "Complete all 3 checkpoints above to unlock the next workshop activity.";
+        nextBtn.style.animation = "none";
+      }
+    }
+
+    function resetTechniquesLab() {
+      if (confirm("Reset the Common Prompting Techniques Lab?\n\nThis will clear all your classifications and iterative upgrades.")) {
+        mod1Choices = {};
+        mod2Choices = {};
+        moduleCompleted = { 1: false, 2: false, 3: false };
+
+        renderTriageList("mod1-container", snippetItems, mod1Choices, 1, true);
+        renderTriageList("mod2-container", scenarioItems, mod2Choices, 2, false);
+        ["iter-persona", "iter-cot", "iter-fewshot"].forEach(id => {
+          document.getElementById(id).selectedIndex = 0;
+        });
+        updateIterPreview();
+        document.getElementById("iter-result-wrapper").style.display = "none";
+        document.getElementById("iter-feedback").innerText = "";
+
+        for (let i = 1; i <= 3; i++) {
+          updateCheckpointUI(i, false);
+        }
+        switchModule(1);
+        updateOverallProgress();
+      }
+    }
+
+    initLab();
+  </script>
+</body>
+</html>
