@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPA | Level 4 Prompt Engineering Practical Lab</title>
+  <link rel="stylesheet" href="prompt_builder.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <h1>Prompt Engineering Practical Lab: Anatomy &amp; Applied Architecture</h1>
+      <p>COPA Level 4 AI &amp; Automation Practitioner | Structured Prompt Design, Grounding &amp; Output Control</p>
+    </div>
+    <div class="header-actions">
+      <div class="score-badge">Mastery Progress: <strong id="progress-text">0 / 3 Checkpoints</strong></div>
+      <button class="btn-header-reset" onclick="resetPromptLab()">↺ Reset Activity</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero Briefing Banner -->
+    <section class="hero-banner">
+      <div>
+        <h2>Engineering Deterministic Workplace Prompts (6-Pillar Framework)</h2>
+        <p>
+          Transform vague, hallucination-prone instructions into reliable enterprise prompts using <strong>Goal, Context, Audience, Format, Tone, and Constraints</strong> across Power Automate, data triage, and stakeholder reporting.
+        </p>
+      </div>
+      <div style="text-align: right; font-size: 0.8rem; color: #64748B;">
+        <span>Apprenticeship Alignment:</span><br>
+        <strong style="color: var(--copa-navy); font-size: 1rem;">Level 4 AI Practitioner (K6 &amp; S7)</strong>
+      </div>
+    </section>
+
+    <!-- Task Overview & What Must Be Completed -->
+    <section class="task-overview-card">
+      <div class="overview-header">
+        <div class="overview-title">
+          <span class="overview-icon">🛠️</span>
+          <div>
+            <h3>Task Overview &amp; What Must Be Completed</h3>
+            <p>Complete all 3 Level 4 prompt engineering checkpoints below to validate structured prompt decomposition, pipeline authoring, and governance.</p>
+          </div>
+        </div>
+        <div class="overview-status-pill" id="checklist-overall-pill">
+          0 of 3 Checkpoints Completed
+        </div>
+      </div>
+
+      <div class="requirements-grid">
+        <!-- Checkpoint 1 -->
+        <div class="req-item" id="req-box-1" onclick="switchModule(1)">
+          <div class="req-checkbox" id="req-chk-1">1</div>
+          <div class="req-content">
+            <h4>1. 6-Pillar Prompt Anatomy Triage</h4>
+            <p>Classify 8 workplace prompt instructions into Goal, Context, Audience, Format, Tone, or Constraints.</p>
+            <span class="req-tag">Module 1 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 2 -->
+        <div class="req-item" id="req-box-2" onclick="switchModule(2)">
+          <div class="req-checkbox" id="req-chk-2">2</div>
+          <div class="req-content">
+            <h4>2. Enterprise Prompt Builder Lab</h4>
+            <p>Upgrade a weak prompt by configuring all 6 components and testing the compiled LLM output.</p>
+            <span class="req-tag">Module 2 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 3 -->
+        <div class="req-item" id="req-box-3" onclick="switchModule(3)">
+          <div class="req-checkbox" id="req-chk-3">3</div>
+          <div class="req-content">
+            <h4>3. Level 4 Governance &amp; Reliability</h4>
+            <p>Pass the practitioner evaluation on context grounding, JSON schema enforcement, and hallucination prevention.</p>
+            <span class="req-tag">Module 3 Task</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation Tabs -->
+    <nav class="module-nav">
+      <div class="nav-card active" id="tab-mod-1" onclick="switchModule(1)">
+        <div class="nav-num" id="badge-mod-1">1</div>
+        <div class="nav-text">
+          <h4>Module 1: Prompt Anatomy Matrix</h4>
+          <span>Classify the 6 Core Pillars</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-2" onclick="switchModule(2)">
+        <div class="nav-num" id="badge-mod-2">2</div>
+        <div class="nav-text">
+          <h4>Module 2: 6-Pillar Prompt Workbench</h4>
+          <span>Construct &amp; Compile Live Prompts</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-3" onclick="switchModule(3)">
+        <div class="nav-num" id="badge-mod-3">3</div>
+        <div class="nav-text">
+          <h4>Module 3: Practitioner Evaluation</h4>
+          <span>Grounding, Tokens &amp; Guardrails</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MODULE 1: Prompt Anatomy Classification Matrix -->
+    <section class="activity-section" id="mod-view-1">
+      <div class="activity-header">
+        <h3>Module 1: Deconstruct Enterprise Prompts into the 6 Structural Pillars</h3>
+        <span class="activity-badge">Prompt Anatomy</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.25rem;">
+        Examine each prompt instruction snippet below and assign it to its exact structural component: <strong>Goal</strong>, <strong>Context</strong>, <strong>Audience</strong>, <strong>Format</strong>, <strong>Tone</strong>, or <strong>Constraints</strong>.
+      </p>
+
+      <div class="matrix-grid" id="matrix-container">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- MODULE 2: 6-Pillar Prompt Engineering Workbench -->
+    <section class="activity-section" id="mod-view-2" style="display: none;">
+      <div class="activity-header">
+        <h3>Module 2: 6-Pillar Prompt Engineering Workbench — Upgrade &amp; Test</h3>
+        <span class="activity-badge">Hands-On Builder</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+        Select an operational workplace use case below, replace the weak prompt by configuring all 6 structural pillars, and click <em>Compile &amp; Test Prompt</em> to inspect the grounded output.
+      </p>
+
+      <div class="workbench-card">
+        <div class="scenario-bar">
+          <label>Select Workplace Automation Scenario:</label>
+          <select class="workbench-select" id="wb-scenario-select" onchange="onScenarioChange()">
+            <option value="incident">Scenario A: Automated IT Outage Update for Senior Stakeholders (Power Automate + Outlook)</option>
+            <option value="triage">Scenario B: Inbound Customer Complaint JSON Classification (AI Builder Flow)</option>
+            <option value="handover">Scenario C: Annual Leave Handover Risk Summary for Line Managers</option>
+          </select>
+        </div>
+
+        <div class="weak-prompt-banner" id="weak-prompt-display">
+          <strong>⚠️ Weak / Unstructured Prompt (High Hallucination Risk):</strong>
+          <span id="weak-prompt-text">"Write an email about the server outage."</span>
+        </div>
+
+        <div class="pillars-grid-6">
+          <!-- 1. Goal -->
+          <div class="pillar-box">
+            <h5>1. Goal (Action Verb)</h5>
+            <p>What exact task must the LLM execute?</p>
+            <select class="pillar-select" id="sel-goal" onchange="updatePromptPreview()"></select>
+          </div>
+
+          <!-- 2. Context -->
+          <div class="pillar-box">
+            <h5>2. Context (Grounding Data)</h5>
+            <p>What verified facts anchor the output?</p>
+            <select class="pillar-select" id="sel-context" onchange="updatePromptPreview()"></select>
+          </div>
+
+          <!-- 3. Audience -->
+          <div class="pillar-box">
+            <h5>3. Audience (Recipient)</h5>
+            <p>Who will read or consume this output?</p>
+            <select class="pillar-select" id="sel-audience" onchange="updatePromptPreview()"></select>
+          </div>
+
+          <!-- 4. Format -->
+          <div class="pillar-box">
+            <h5>4. Format (Output Schema)</h5>
+            <p>How should the response be structured?</p>
+            <select class="pillar-select" id="sel-format" onchange="updatePromptPreview()"></select>
+          </div>
+
+          <!-- 5. Tone -->
+          <div class="pillar-box">
+            <h5>5. Tone (Register &amp; Style)</h5>
+            <p>What voice suits the workplace setting?</p>
+            <select class="pillar-select" id="sel-tone" onchange="updatePromptPreview()"></select>
+          </div>
+
+          <!-- 6. Constraints -->
+          <div class="pillar-box">
+            <h5>6. Constraints (Guardrails)</h5>
+            <p>What limits prevent hallucinations/risk?</p>
+            <select class="pillar-select" id="sel-constraints" onchange="updatePromptPreview()"></select>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <button class="btn-compile-prompt" onclick="compileAndTestPrompt()">▶ Compile &amp; Test Engineered Prompt</button>
+          <span style="font-size: 0.75rem; color: #94A3B8;">Level 4 Standard: Deterministic Grounding</span>
+        </div>
+
+        <div>
+          <label style="color: #38BDF8; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 0.35rem;">Compiled Production Prompt Contract:</label>
+          <div class="compiled-terminal" id="compiled-prompt-preview">// Configure all 6 pillars above to assemble your structured prompt...</div>
+        </div>
+
+        <div id="sim-result-wrapper" style="display: none;">
+          <label style="color: #34D399; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 0.35rem;">Simulated Model Response (Grounded Output):</label>
+          <div class="simulated-output-box" id="simulated-model-output"></div>
+        </div>
+      </div>
+
+      <div id="wb-validation-feedback" style="font-size: 0.85rem; font-weight: bold;"></div>
+    </section>
+
+    <!-- MODULE 3: Level 4 Practitioner Governance & Optimisation Quiz -->
+    <section class="activity-section" id="mod-view-3" style="display: none;">
+      <div class="activity-header">
+        <h3>Module 3: Level 4 Prompt Engineering Governance &amp; Optimisation</h3>
+        <span class="activity-badge">EPA Assessment Readiness</span>
+      </div>
+
+      <div class="quiz-box">
+        <h4>1. You are integrating an LLM prompt inside a Power Automate flow to parse incoming supplier emails into Excel Online. Which Format and Constraint pairing prevents downstream flow crashes?</h4>
+        <div class="quiz-opt" onclick="selectQuiz(1, 0, this)">
+          A) Ask the model to "write a friendly paragraph describing the supplier email" with no length limit.
+        </div>
+        <div class="quiz-opt" onclick="selectQuiz(1, 1, this)">
+          B) Enforce Format: "Output strictly valid JSON with keys Vendor, InvoiceRef, and Total" and Constraint: "Do not include markdown code fences or conversational filler; return 'NULL' for missing fields."
+        </div>
+        <div class="quiz-opt" onclick="selectQuiz(1, 2, this)">
+          C) Instruct the model to guess missing invoice totals based on previous months' averages.
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>2. Why is separating "Context" from "Goal" critical when engineering prompts for enterprise workflows?</h4>
+        <div class="quiz-opt" onclick="selectQuiz(2, 0, this)">
+          A) Because LLMs cannot process prompts longer than 15 words unless labelled.
+        </div>
+        <div class="quiz-opt" onclick="selectQuiz(2, 1, this)">
+          B) Clear delimiters between the instruction (Goal) and dynamic payload (Context) reduce prompt injection risks and anchor the model to verified source facts.
+        </div>
+        <div class="quiz-opt" onclick="selectQuiz(2, 2, this)">
+          C) It automatically upgrades a standard Power Automate licence to Premium.
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <h4>3. During testing, your prompt occasionally invents policy exceptions not found in your company's HR handbook. Which Constraint refinement directly resolves this?</h4>
+        <div class="quiz-opt" onclick="selectQuiz(3, 0, this)">
+          A) Add: "Use creative reasoning to fill in any gaps in the HR policy."
+        </div>
+        <div class="quiz-opt" onclick="selectQuiz(3, 1, this)">
+          B) Add: "Answer using ONLY the provided HR policy extract. If the answer is not explicitly stated, respond with 'Escalating to HR Advisor' and stop."
+        </div>
+        <div class="quiz-opt" onclick="selectQuiz(3, 2, this)">
+          C) Remove the Audience and Tone sections from the prompt.
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action & Navigation Banner -->
+    <section class="lab-footer">
+      <div class="lab-footer-text">
+        <h4>Completed Your Prompt Engineering Practical Lab?</h4>
+        <p id="footer-summary-status">Complete all 3 Level 4 checkpoints above to unlock your workshop completion certificate.</p>
+      </div>
+      <div class="footer-btn-group">
+        <button class="btn-footer-reset" onclick="resetPromptLab()">↺ Redo Lab</button>
+        <a href="Certificate.html" class="btn-action-primary" id="btn-to-cert">
+          <span>Claim Completion Certificate</span>
+          <span style="font-size: 1.1rem;">➔</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const pillars = [
+      { key: "goal", label: "Goal" },
+      { key: "context", label: "Context" },
+      { key: "audience", label: "Audience" },
+      { key: "format", label: "Format" },
+      { key: "tone", label: "Tone" },
+      { key: "constraints", label: "Constraints" }
+    ];
+
+    const anatomyFragments = [
+      {
+        id: "f1",
+        snippet: ""Use ONLY the attached incident log. Do not speculate on root causes or offer financial refunds."",
+        desc: "Sets strict negative boundaries to prevent hallucinations and unauthorised commitments.",
+        correct: "constraints"
+      },
+      {
+        id: "f2",
+        snippet: ""Summarise the key project risks and assigned cover from the employee handover note below."",
+        desc: "Defines the primary task and action verb the model must perform.",
+        correct: "goal"
+      },
+      {
+        id: "f3",
+        snippet: ""Output the response as a 3-bullet executive summary under 120 words, followed by a JSON status block."",
+        desc: "Specifies the exact structural layout and schema of the generated response.",
+        correct: "format"
+      },
+      {
+        id: "f4",
+        snippet: ""Write for non-technical Regional Operations Directors reviewing urgent morning dispatch updates."",
+        desc: "Identifies the target reader so vocabulary and detail depth match their needs.",
+        correct: "audience"
+      },
+      {
+        id: "f5",
+        snippet: ""Incident Data: API certificate expired at 08:40; patch applied at 08:55; batch re-running until 10:15."",
+        desc: "Supplies the verified background facts and dynamic payload grounding the response.",
+        correct: "context"
+      },
+      {
+        id: "f6",
+        snippet: ""Adopt a calm, accountable, and reassuring British English business register without defensive jargon."",
+        desc: "Controls the emotional register, voice, and stylistic delivery of the text.",
+        correct: "tone"
+      },
+      {
+        id: "f7",
+        snippet: ""Exclude any personal mobile numbers or email addresses (PII) from the final summary output."",
+        desc: "Enforces GDPR and data privacy guardrails on what the output may contain.",
+        correct: "constraints"
+      },
+      {
+        id: "f8",
+        snippet: ""Categorise each incoming ticket into exactly one label: Hardware, Software, Network, or Access."",
+        desc: "Establishes the classification objective for an automated routing workflow.",
+        correct: "goal"
+      }
+    ];
+
+    const workbenchScenarios = {
+      incident: {
+        weak: ""Write an email about the server outage."",
+        options: {
+          goal: [
+            { val: "good", text: "Draft a clear service status update explaining the overnight batch delay and immediate CSV workaround." },
+            { val: "bad", text: "Write something nice about our servers." }
+          ],
+          context: [
+            { val: "good", text: "Facts: Staging API certificate expired at 08:40; patched at 08:55; batch finishes at 10:15; manual CSV attached." },
+            { val: "bad", text: "No facts supplied (let the AI guess what happened)." }
+          ],
+          audience: [
+            { val: "good", text: "Head of Warehouse Operations at Northstar Logistics (non-technical operational leader)." },
+            { val: "bad", text: "Anyone who happens to read the internet." }
+          ],
+          format: [
+            { val: "good", text: "Subject line + 3 short paragraphs (Empathy, Verified Fix & ETA, Manual Workaround) under 160 words." },
+            { val: "bad", text: "One giant unformatted wall of text." }
+          ],
+          tone: [
+            { val: "good", text: "Empathetic, transparent, accountable British English business tone." },
+            { val: "bad", text: "Overly casual slang with exclamation marks." }
+          ],
+          constraints: [
+            { val: "good", text: "Use ONLY provided facts. Do NOT promise SLA credits, refunds, or unverified completion times." },
+            { val: "bad", text: "Feel free to offer discounts if it makes the client happy." }
+          ]
+        },
+        simulatedOutput: "Subject: Update on overnight migration batch & immediate CSV workaround
+
+Hi Sarah,
+
+I am sorry for the disruption caused to your team ahead of your 10:30 AM warehouse briefing. Our engineering team identified an expired API certificate at 08:40 and applied the renewal patch at 08:55. The overnight batch is currently re-running and is scheduled to complete by 10:15 AM.
+
+To prevent any delay to your morning dispatches, I have attached a manual CSV export of your priority manifests. I will confirm via phone once the automated feed completes at 10:15 AM."
+      },
+      triage: {
+        weak: ""Read this complaint and tell me what to do."",
+        options: {
+          goal: [
+            { val: "good", text: "Analyse the incoming customer email to classify sentiment, urgency level, and routing department." },
+            { val: "bad", text: "Talk about how the customer feels." }
+          ],
+          context: [
+            { val: "good", text: "Payload: 'Order #4412 arrived damaged twice this week and our regulatory audit starts tomorrow at 09:00.'" },
+            { val: "bad", text: "No ticket payload attached." }
+          ],
+          audience: [
+            { val: "good", text: "Power Automate Parse JSON action feeding a Service Desk SharePoint list." },
+            { val: "bad", text: "A human novel reader." }
+          ],
+          format: [
+            { val: "good", text: "Strictly valid JSON object with keys: Sentiment, UrgencyScore (1-5), Department, EscalateBoolean." },
+            { val: "bad", text: "Bullet points with conversational intro and outro." }
+          ],
+          tone: [
+            { val: "good", text: "Objective, deterministic, machine-readable analytical register." },
+            { val: "bad", text: "Poetic and expressive." }
+          ],
+          constraints: [
+            { val: "good", text: "Output raw JSON ONLY. No markdown backticks, no commentary, and never invent order numbers." },
+            { val: "bad", text: "Add helpful tips after the JSON." }
+          ]
+        },
+        simulatedOutput: "{
+  "Sentiment": "Negative",
+  "UrgencyScore": 5,
+  "Department": "Logistics & Compliance",
+  "EscalateBoolean": true
+}"
+      },
+      handover: {
+        weak: ""Summarise these leave notes."",
+        options: {
+          goal: [
+            { val: "good", text: "Extract assigned cover responsibilities and operational continuity risks from the employee leave handover note." },
+            { val: "bad", text: "Rewrite the whole note longer." }
+          ],
+          context: [
+            { val: "good", text: "Handover Note: 'Off 4-8 Nov. Priya covers daily SQL backups. Risk: Firewall renewal PO #771 awaits finance sign-off by 6 Nov.'" },
+            { val: "bad", text: "Empty context field." }
+          ],
+          audience: [
+            { val: "good", text: "Approving Line Manager reviewing an Outlook Actionable Approval Card on mobile." },
+            { val: "bad", text: "External marketing subscribers." }
+          ],
+          format: [
+            { val: "good", text: "Two bolded bullet points: 'Assigned Cover:' and 'Continuity Risks:' (maximum 50 words total)." },
+            { val: "bad", text: "A 500-word essay." }
+          ],
+          tone: [
+            { val: "good", text: "Concise, factual, decision-ready executive briefing style." },
+            { val: "bad", text: "Humorous and informal." }
+          ],
+          constraints: [
+            { val: "good", text: "Rely strictly on the handover text. If no risk is mentioned, output 'None Stated'. Do not invent cover names." },
+            { val: "bad", text: "Suggest random colleagues to cover if none are listed." }
+          ]
+        },
+        simulatedOutput: "• Assigned Cover: Priya will manage daily SQL backups during leave (4–8 Nov).
+• Continuity Risks: Firewall renewal PO #771 requires Finance sign-off by 6 Nov."
+      }
+    };
+
+    let userFragChoices = {};
+    let moduleCompleted = { 1: false, 2: false, 3: false };
+
+    function initLab() {
+      renderAnatomyMatrix();
+      onScenarioChange();
+      updateOverallProgress();
+    }
+
+    function renderAnatomyMatrix() {
+      const container = document.getElementById("matrix-container");
+      container.innerHTML = "";
+
+      anatomyFragments.forEach((frag, idx) => {
+        const item = document.createElement("div");
+        item.className = "frag-item";
+        item.id = "item-" + frag.id;
+
+        let chipsHtml = pillars.map(p => {
+          return '<button class="pillar-chip" id="btn-' + frag.id + '-' + p.key + '" onclick="choosePillar('' + frag.id + '', '' + p.key + '')">' +
+                 p.label + '</button>';
+        }).join("");
+
+        item.innerHTML =
+          '<div class="frag-text">' +
+            '<strong>' + (idx + 1) + '. ' + frag.snippet + '</strong>' +
+            '<p>' + frag.desc + '</p>' +
+          '</div>' +
+          '<div class="btn-chip-group">' +
+            chipsHtml +
+          '</div>';
+        container.appendChild(item);
+      });
+    }
+
+    function choosePillar(fragId, chosenKey) {
+      userFragChoices[fragId] = chosenKey;
+      const target = anatomyFragments.find(f => f.id === fragId);
+      const row = document.getElementById("item-" + fragId);
+
+      pillars.forEach(p => {
+        const btn = document.getElementById("btn-" + fragId + "-" + p.key);
+        btn.classList.remove("selected");
+      });
+
+      const activeBtn = document.getElementById("btn-" + fragId + "-" + chosenKey);
+      activeBtn.classList.add("selected");
+
+      if (chosenKey === target.correct) {
+        row.classList.remove("matched-wrong");
+        row.classList.add("matched-correct");
+      } else {
+        row.classList.remove("matched-correct");
+        row.classList.add("matched-wrong");
+      }
+
+      checkModule1();
+    }
+
+    function checkModule1() {
+      const allCorrect = anatomyFragments.every(f => userFragChoices[f.id] === f.correct);
+      if (allCorrect) {
+        moduleCompleted[1] = true;
+        document.getElementById("badge-mod-1").innerText = "✓";
+        document.getElementById("tab-mod-1").classList.add("done");
+        document.getElementById("req-box-1").classList.add("completed");
+        document.getElementById("req-chk-1").innerText = "✓";
+      } else {
+        moduleCompleted[1] = false;
+        document.getElementById("badge-mod-1").innerText = "1";
+        document.getElementById("tab-mod-1").classList.remove("done");
+        document.getElementById("req-box-1").classList.remove("completed");
+        document.getElementById("req-chk-1").innerText = "1";
+      }
+      updateOverallProgress();
+    }
+
+    function onScenarioChange() {
+      const key = document.getElementById("wb-scenario-select").value;
+      const sc = workbenchScenarios[key];
+
+      document.getElementById("weak-prompt-text").innerText = sc.weak;
+      document.getElementById("sim-result-wrapper").style.display = "none";
+      document.getElementById("wb-validation-feedback").innerText = "";
+
+      const pillarKeys = ["goal", "context", "audience", "format", "tone", "constraints"];
+      pillarKeys.forEach(pk => {
+        const sel = document.getElementById("sel-" + pk);
+        sel.innerHTML = '<option value="">-- Select ' + pk.toUpperCase() + ' --</option>';
+        sc.options[pk].forEach(opt => {
+          const optionEl = document.createElement("option");
+          optionEl.value = opt.val;
+          optionEl.textContent = opt.text;
+          sel.appendChild(optionEl);
+        });
+      });
+
+      updatePromptPreview();
+    }
+
+    function getSelectedText(selectId) {
+      const sel = document.getElementById(selectId);
+      if (!sel || sel.selectedIndex <= 0) return "[UNCONFIGURED]";
+      return sel.options[sel.selectedIndex].text;
+    }
+
+    function updatePromptPreview() {
+      const g = getSelectedText("sel-goal");
+      const c = getSelectedText("sel-context");
+      const a = getSelectedText("sel-audience");
+      const f = getSelectedText("sel-format");
+      const t = getSelectedText("sel-tone");
+      const r = getSelectedText("sel-constraints");
+
+      const preview = document.getElementById("compiled-prompt-preview");
+      preview.innerText =
+        "### SYSTEM & TASK PROMPT SPECIFICATION ###
+" +
+        "GOAL:        " + g + "
+" +
+        "AUDIENCE:    " + a + "
+" +
+        "TONE:        " + t + "
+" +
+        "FORMAT:      " + f + "
+" +
+        "CONSTRAINTS: " + r + "
+" +
+        "------------------------------------------
+" +
+        "CONTEXT PAYLOAD:
+" + c;
+    }
+
+    function compileAndTestPrompt() {
+      const key = document.getElementById("wb-scenario-select").value;
+      const sc = workbenchScenarios[key];
+      const pillarKeys = ["goal", "context", "audience", "format", "tone", "constraints"];
+
+      const allSelected = pillarKeys.every(pk => document.getElementById("sel-" + pk).value !== "");
+      const allOptimal = pillarKeys.every(pk => document.getElementById("sel-" + pk).value === "good");
+      const fb = document.getElementById("wb-validation-feedback");
+      const simWrap = document.getElementById("sim-result-wrapper");
+      const simOut = document.getElementById("simulated-model-output");
+
+      if (!allSelected) {
+        fb.style.color = "#991B1B";
+        fb.innerText = "⚠️ Incomplete Prompt: Please configure all 6 pillars (Goal, Context, Audience, Format, Tone, Constraints) before compiling.";
+        simWrap.style.display = "none";
+        return;
+      }
+
+      simWrap.style.display = "block";
+
+      if (allOptimal) {
+        simOut.innerText = sc.simulatedOutput;
+        fb.style.color = "#166534";
+        fb.innerText = "✓ Checkpoint 2 Complete: Production-grade 6-pillar prompt verified! Output is grounded, formatted, and hallucination-free.";
+        moduleCompleted[2] = true;
+        document.getElementById("badge-mod-2").innerText = "✓";
+        document.getElementById("tab-mod-2").classList.add("done");
+        document.getElementById("req-box-2").classList.add("completed");
+        document.getElementById("req-chk-2").innerText = "✓";
+      } else {
+        simOut.innerText = "[WARNING: UNRELIABLE OUTPUT GENERATED]
+Because one or more pillars contained vague instructions or missing grounding constraints, the model produced unverified assumptions or formatting errors unsuitable for automated workflows.";
+        fb.style.color = "#991B1B";
+        fb.innerText = "⚠️ Suboptimal Configuration: Review your dropdown choices to ensure verified Context, strict Format schemas, and clear Constraints are selected.";
+        moduleCompleted[2] = false;
+        document.getElementById("badge-mod-2").innerText = "2";
+        document.getElementById("tab-mod-2").classList.remove("done");
+        document.getElementById("req-box-2").classList.remove("completed");
+        document.getElementById("req-chk-2").innerText = "2";
+      }
+
+      updateOverallProgress();
+    }
+
+    function selectQuiz(qNum, choiceIdx, el) {
+      const parent = el.parentNode;
+      const choices = parent.querySelectorAll(".quiz-opt");
+      choices.forEach(c => c.classList.remove("correct", "incorrect"));
+
+      const correctAnswers = { 1: 1, 2: 1, 3: 1 };
+      if (choiceIdx === correctAnswers[qNum]) {
+        el.classList.add("correct");
+      } else {
+        el.classList.add("incorrect");
+      }
+
+      const q1 = document.querySelectorAll(".quiz-box")[0].querySelector(".correct");
+      const q2 = document.querySelectorAll(".quiz-box")[1].querySelector(".correct");
+      const q3 = document.querySelectorAll(".quiz-box")[2].querySelector(".correct");
+
+      if (q1 && q2 && q3) {
+        moduleCompleted[3] = true;
+        document.getElementById("badge-mod-3").innerText = "✓";
+        document.getElementById("tab-mod-3").classList.add("done");
+        document.getElementById("req-box-3").classList.add("completed");
+        document.getElementById("req-chk-3").innerText = "✓";
+      } else {
+        moduleCompleted[3] = false;
+        document.getElementById("badge-mod-3").innerText = "3";
+        document.getElementById("tab-mod-3").classList.remove("done");
+        document.getElementById("req-box-3").classList.remove("completed");
+        document.getElementById("req-chk-3").innerText = "3";
+      }
+      updateOverallProgress();
+    }
+
+    function switchModule(modNum) {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById("mod-view-" + i).style.display = (i === modNum) ? "block" : "none";
+        document.getElementById("tab-mod-" + i).classList.toggle("active", i === modNum);
+      }
+    }
+
+    function updateOverallProgress() {
+      const doneCount = Object.values(moduleCompleted).filter(Boolean).length;
+      document.getElementById("progress-text").innerText = doneCount + " / 3 Checkpoints Complete";
+
+      const checklistPill = document.getElementById("checklist-overall-pill");
+      checklistPill.innerText = doneCount + " of 3 Checkpoints Completed";
+      if (doneCount === 3) {
+        checklistPill.classList.add("completed");
+      } else {
+        checklistPill.classList.remove("completed");
+      }
+
+      if (doneCount === 3) {
+        document.getElementById("footer-summary-status").innerText = "🎉 All Level 4 Prompt Engineering checkpoints mastered! You are ready to claim your certificate.";
+        document.getElementById("btn-to-cert").style.animation = "pulse 1.5s infinite";
+      } else {
+        document.getElementById("footer-summary-status").innerText = "Complete all 3 Level 4 checkpoints above to unlock your workshop completion certificate.";
+        document.getElementById("btn-to-cert").style.animation = "none";
+      }
+    }
+
+    function resetPromptLab() {
+      if (confirm("Reset the Prompt Engineering Practical Lab?\n\nThis will clear all your classifications, prompt configurations, and quiz answers.")) {
+        userFragChoices = {};
+        moduleCompleted = { 1: false, 2: false, 3: false };
+
+        renderAnatomyMatrix();
+        onScenarioChange();
+        document.querySelectorAll(".quiz-opt").forEach(c => c.classList.remove("correct", "incorrect"));
+
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById("badge-mod-" + i).innerText = i;
+          document.getElementById("tab-mod-" + i).classList.remove("done", "active");
+          document.getElementById("req-box-" + i).classList.remove("completed");
+          document.getElementById("req-chk-" + i).innerText = i;
+        }
+
+        switchModule(1);
+        updateOverallProgress();
+      }
+    }
+
+    initLab();
+  </script>
+</body>
+</html>
