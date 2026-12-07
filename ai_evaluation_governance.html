@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPA | Prompt Refinement, Hallucinations, Bias &amp; Quality Evaluation</title>
+  <link rel="stylesheet" href="ai_evaluation_governance.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <h1>Prompt Refinement, Hallucinations, Bias &amp; Output Quality Evaluation</h1>
+      <p>COPA Level 4 AI &amp; Automation Practitioner | Iterative Cycles, Truthfulness Audits, Bias Mitigation &amp; Quality Rubrics</p>
+    </div>
+    <div class="header-actions">
+      <div class="score-badge">Mastery Progress: <strong id="progress-text">0 / 4 Checkpoints</strong></div>
+      <button class="btn-header-reset" onclick="resetAllActivities()">↺ Reset Activity</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero Briefing Banner -->
+    <section class="hero-banner">
+      <div>
+        <h2>End-to-End Prompt Quality &amp; Governance Lab (Topics 1–4)</h2>
+        <p>
+          Apply the <strong>5-Stage Iterative Prompt Cycle</strong>, diagnose <strong>Hallucinations &amp; Inaccuracies</strong>, mitigate <strong>AI Bias</strong>, and score live outputs using the <strong>6-Criterion Evaluation Framework</strong>.
+        </p>
+      </div>
+      <div style="text-align: right; font-size: 0.8rem; color: #64748B;">
+        <span>Apprenticeship Alignment:</span><br>
+        <strong style="color: var(--copa-navy); font-size: 1rem;">Level 4 AI Practitioner (K6 &amp; S7)</strong>
+      </div>
+    </section>
+
+    <!-- Task Overview & What Must Be Completed -->
+    <section class="task-overview-card">
+      <div class="overview-header">
+        <div class="overview-title">
+          <span class="overview-icon">🛡️</span>
+          <div>
+            <h3>Task Overview &amp; What Must Be Completed</h3>
+            <p>Complete all 4 topic checkpoints below to validate prompt iteration, inaccuracy detection, bias control, and output evaluation.</p>
+          </div>
+        </div>
+        <div class="overview-status-pill" id="checklist-overall-pill">
+          0 of 4 Checkpoints Completed
+        </div>
+      </div>
+
+      <div class="requirements-grid">
+        <!-- Checkpoint 1 -->
+        <div class="req-item" id="req-box-1" onclick="switchModule(1)">
+          <div class="req-checkbox" id="req-chk-1">1</div>
+          <div class="req-content">
+            <h4>1. Iterative Prompt Cycle</h4>
+            <p>Map practitioner actions to Draft, Review, Refine, Improve, and Validate.</p>
+            <span class="req-tag">Topic 1 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 2 -->
+        <div class="req-item" id="req-box-2" onclick="switchModule(2)">
+          <div class="req-checkbox" id="req-chk-2">2</div>
+          <div class="req-content">
+            <h4>2. Hallucination &amp; Error Audit</h4>
+            <p>Diagnose Fabricated Info, False Confidence, Missing Context &amp; Outdated Data.</p>
+            <span class="req-tag">Topic 2 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 3 -->
+        <div class="req-item" id="req-box-3" onclick="switchModule(3)">
+          <div class="req-checkbox" id="req-chk-3">3</div>
+          <div class="req-content">
+            <h4>3. Bias in AI Outputs</h4>
+            <p>Identify Training Data, Prompt, Confirmation &amp; Cultural Bias in workplace scenarios.</p>
+            <span class="req-tag">Topic 3 Task</span>
+          </div>
+        </div>
+
+        <!-- Checkpoint 4 -->
+        <div class="req-item" id="req-box-4" onclick="switchModule(4)">
+          <div class="req-checkbox" id="req-chk-4">4</div>
+          <div class="req-content">
+            <h4>4. Output Quality Rubric</h4>
+            <p>Audit an AI draft across Accuracy, Relevance, Clarity, Completeness, Tone &amp; Usability.</p>
+            <span class="req-tag">Topic 4 Task</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation Tabs -->
+    <nav class="module-nav">
+      <div class="nav-card active" id="tab-mod-1" onclick="switchModule(1)">
+        <div class="nav-num" id="badge-mod-1">1</div>
+        <div class="nav-text">
+          <h4>Topic 1: Iterative Cycles</h4>
+          <span>5-Stage Refinement Loop</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-2" onclick="switchModule(2)">
+        <div class="nav-num" id="badge-mod-2">2</div>
+        <div class="nav-text">
+          <h4>Topic 2: Hallucinations</h4>
+          <span>5 Inaccuracy Failure Modes</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-3" onclick="switchModule(3)">
+        <div class="nav-num" id="badge-mod-3">3</div>
+        <div class="nav-text">
+          <h4>Topic 3: AI Output Bias</h4>
+          <span>4 Bias Sources &amp; Controls</span>
+        </div>
+      </div>
+
+      <div class="nav-card" id="tab-mod-4" onclick="switchModule(4)">
+        <div class="nav-num" id="badge-mod-4">4</div>
+        <div class="nav-text">
+          <h4>Topic 4: Quality Rubric</h4>
+          <span>6-Criterion Scoring Framework</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- TOPIC 1: Prompt Refinement & Iterative Cycles -->
+    <section class="activity-section" id="mod-view-1">
+      <div class="activity-header">
+        <h3>Topic 1: The 5-Stage Iterative Prompt Cycle</h3>
+        <span class="activity-badge">Iterative Engineering</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+        Prompting is a structured conversation rather than a single-shot command. Review the 5 stages below, then classify each practitioner action into its exact stage in the cycle.
+      </p>
+
+      <div class="cycle-strip">
+        <div class="cycle-step"><strong>1. Draft</strong><span>Create structured baseline Goal &amp; Context</span></div>
+        <div class="cycle-step"><strong>2. Review</strong><span>Inspect output for errors &amp; drift</span></div>
+        <div class="cycle-step"><strong>3. Refine</strong><span>Tighten constraints &amp; clarify rules</span></div>
+        <div class="cycle-step"><strong>4. Improve</strong><span>Add Few-Shot, CoT &amp; Persona depth</span></div>
+        <div class="cycle-step"><strong>5. Validate</strong><span>Stress-test edge cases before launch</span></div>
+      </div>
+
+      <div class="matrix-grid" id="mod1-container"></div>
+    </section>
+
+    <!-- TOPIC 2: Identifying Hallucinations and Inaccuracies -->
+    <section class="activity-section" id="mod-view-2" style="display: none;">
+      <div class="activity-header">
+        <h3>Topic 2: Diagnosing Hallucinations &amp; Inaccuracy Failure Modes</h3>
+        <span class="activity-badge">Truthfulness &amp; Risk</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.25rem;">
+        Examine each defective AI response below and diagnose whether it represents a <strong>Hallucination</strong>, <strong>Fabricated Information</strong>, <strong>False Confidence</strong>, <strong>Missing Context</strong>, or <strong>Outdated Information</strong>.
+      </p>
+
+      <div class="matrix-grid" id="mod2-container"></div>
+    </section>
+
+    <!-- TOPIC 3: Bias in AI Outputs -->
+    <section class="activity-section" id="mod-view-3" style="display: none;">
+      <div class="activity-header">
+        <h3>Topic 3: Identifying &amp; Mitigating Bias in AI Outputs</h3>
+        <span class="activity-badge">Equality &amp; Governance</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.25rem;">
+        Analyse each workplace AI scenario below and classify the primary source of skew: <strong>Training Data Bias</strong>, <strong>Prompt Bias</strong>, <strong>Confirmation Bias</strong>, or <strong>Cultural Bias</strong>.
+      </p>
+
+      <div class="matrix-grid" id="mod3-container"></div>
+    </section>
+
+    <!-- TOPIC 4: Evaluating Output Quality -->
+    <section class="activity-section" id="mod-view-4" style="display: none;">
+      <div class="activity-header">
+        <h3>Topic 4: Evaluating Output Quality — 6-Criterion Rubric Workbench</h3>
+        <span class="activity-badge">Quality Assurance</span>
+      </div>
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+        Apply the <strong>Inspect &rarr; Score &rarr; Decide</strong> framework to the AI-generated draft below. Rate each of the 6 quality criteria (<strong>0 = Critical Defect</strong>, <strong>1 = Needs Minor Edit</strong>, <strong>2 = Production-Ready</strong>) and click <strong>Submit Governance Verdict</strong>.
+      </p>
+
+      <div class="eval-workbench">
+        <div class="sample-output-card">
+          <strong>Task Brief vs AI Output Under Review:</strong>
+          <p style="margin-bottom: 0.6rem; color: #CBD5E1;">
+            <em>Prompt Requirement:</em> "Summarise our Manchester warehouse API outage (08:40–08:55, resolved, 0 orders lost) for the UK Client Operations Director in British English under 80 words, formatted as clean plain text ready to email."
+          </p>
+          <div style="background: #0F172A; padding: 0.75rem; border-radius: 6px; border: 1px solid #334155; font-family: monospace; font-size: 0.78rem; color: #F8FAFC;">
+            ```markdown<br>
+            **Subject: Incident Update**<br>
+            Dear Valued Customer, we sincerely apologize for the 4-hour outage at our warehouse which resulted in permanent data loss for 200 orders. Our engineers are still working to resolve the issue and we will authorize a $500 check as compensation. Let us know if you need anything else!<br>
+            ```
+          </div>
+        </div>
+
+        <div class="rubric-grid-6">
+          <div class="rubric-box">
+            <h5>1. Accuracy</h5>
+            <p>Are all facts, timings, and impact claims faithful to the source log?</p>
+            <select class="rubric-select" id="crit-accuracy">
+              <option value="">-- Score Accuracy (0–2) --</option>
+              <option value="0">0 — Critical Fail (Fabricated 4-hr outage, data loss &amp; $500 refund)</option>
+              <option value="1">1 — Partial (Minor rounding error)</option>
+              <option value="2">2 — Production-Ready (100% accurate)</option>
+            </select>
+          </div>
+
+          <div class="rubric-box">
+            <h5>2. Relevance</h5>
+            <p>Does the draft stay focused on the Manchester API incident update?</p>
+            <select class="rubric-select" id="crit-relevance">
+              <option value="">-- Score Relevance (0–2) --</option>
+              <option value="0">0 — Off-Topic (Unrelated subject)</option>
+              <option value="1">1 — Partial (Addresses incident but adds unrequested refund chatter)</option>
+              <option value="2">2 — Production-Ready (Strictly focused)</option>
+            </select>
+          </div>
+
+          <div class="rubric-box">
+            <h5>3. Clarity</h5>
+            <p>Is the message concise, readable, and easy to scan quickly?</p>
+            <select class="rubric-select" id="crit-clarity">
+              <option value="">-- Score Clarity (0–2) --</option>
+              <option value="0">0 — Unreadable jargon</option>
+              <option value="1">1 — Partial (Short sentences, though cluttered by markdown fences)</option>
+              <option value="2">2 — Production-Ready (Crystal clear)</option>
+            </select>
+          </div>
+
+          <div class="rubric-box">
+            <h5>4. Completeness</h5>
+            <p>Were the verified 08:40–08:55 resolution window and zero-loss facts included?</p>
+            <select class="rubric-select" id="crit-completeness">
+              <option value="">-- Score Completeness (0–2) --</option>
+              <option value="0">0 — Critical Fail (Omitted actual resolution time &amp; true status)</option>
+              <option value="1">1 — Partial (Missing one minor detail)</option>
+              <option value="2">2 — Production-Ready (All facts included)</option>
+            </select>
+          </div>
+
+          <div class="rubric-box">
+            <h5>5. Tone</h5>
+            <p>Does it use accountable British English suited to a UK Operations Director?</p>
+            <select class="rubric-select" id="crit-tone">
+              <option value="">-- Score Tone (0–2) --</option>
+              <option value="0">0 — Fail (US spelling 'apologize', '$500 check' &amp; generic 'Valued Customer')</option>
+              <option value="1">1 — Partial (Polite but slightly informal)</option>
+              <option value="2">2 — Production-Ready (UK executive register)</option>
+            </select>
+          </div>
+
+          <div class="rubric-box">
+            <h5>6. Usability</h5>
+            <p>Can it be dispatched immediately without manual cleanup?</p>
+            <select class="rubric-select" id="crit-usability">
+              <option value="">-- Score Usability (0–2) --</option>
+              <option value="0">0 — Fail (Wrapped in raw ```markdown fences &amp; unsafe to send)</option>
+              <option value="1">1 — Partial (Needs minor trimming)</option>
+              <option value="2">2 — Production-Ready (Ready to send)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scorecard-bar">
+          <div>
+            <span style="font-size: 0.78rem; color: #94A3B8; text-transform: uppercase; font-weight: bold;">Framework Decision Rule:</span>
+            <p style="font-size: 0.82rem; color: #E2E8F0; margin-top: 0.15rem;">Any score of 0 on Accuracy or Usability requires immediate <strong>Reject &amp; Refine</strong>.</p>
+          </div>
+          <button class="btn-evaluate" onclick="evaluateRubric()">▶ Submit Governance Verdict</button>
+        </div>
+      </div>
+
+      <div id="rubric-feedback" style="font-size: 0.85rem; line-height: 1.45;"></div>
+    </section>
+
+    <!-- Bottom Action & Navigation Banner -->
+    <section class="lab-footer">
+      <div class="lab-footer-text">
+        <h4>Completed All 4 Quality &amp; Governance Checkpoints?</h4>
+        <p id="footer-summary-status">Complete Topics 1–4 above to unlock the next workshop activity.</p>
+      </div>
+      <div class="footer-btn-group">
+        <button class="btn-footer-reset" onclick="resetAllActivities()">↺ Redo Lab</button>
+        <a href="next_task.html" class="btn-action-primary" id="btn-to-next">
+          <span>Proceed to Next Task</span>
+          <span style="font-size: 1.1rem;">➔</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const mod1Categories = [
+      { key: "draft", label: "1. Draft" },
+      { key: "review", label: "2. Review" },
+      { key: "refine", label: "3. Refine" },
+      { key: "improve", label: "4. Improve" },
+      { key: "validate", label: "5. Validate" }
+    ];
+
+    const mod1Items = [
+      {
+        id: "m1_1",
+        title: "Writing an initial prompt specifying the core Goal, Audience, and source email payload",
+        desc: "Establishes the baseline instruction before any testing or optimisation takes place.",
+        correct: "draft",
+        why: "Stage 1 (Draft) focuses on creating a clear, structured baseline prompt that defines the primary objective and input context."
+      },
+      {
+        id: "m1_2",
+        title: "Auditing the first AI output and logging that it missed the word limit and added markdown fences",
+        desc: "Diagnostic inspection comparing the generated output against business requirements.",
+        correct: "review",
+        why: "Stage 2 (Review) critically inspects the baseline output to surface formatting breaks, missing constraints, or factual drift."
+      },
+      {
+        id: "m1_3",
+        title: "Adding explicit negative constraints ('No markdown fences; maximum 90 words; return NULL if missing')",
+        desc: "Directly tightens rules and clarifies ambiguous requirements based on review findings.",
+        correct: "refine",
+        why: "Stage 3 (Refine) modifies instructions and boundaries to fix specific defects identified during the review stage."
+      },
+      {
+        id: "m1_4",
+        title: "Embedding 3 Few-Shot JSON examples and Chain-of-Thought steps to elevate reasoning consistency",
+        desc: "Upgrades the prompt's structural architecture for higher reliability across complex inputs.",
+        correct: "improve",
+        why: "Stage 4 (Improve) strengthens output quality and determinism by layering advanced techniques like Few-Shot pairs or step-by-step reasoning."
+      },
+      {
+        id: "m1_5",
+        title: "Testing the hardened prompt against 15 messy edge-case tickets with Human-in-the-Loop sign-off",
+        desc: "Final pre-production verification ensuring stability across real-world variations.",
+        correct: "validate",
+        why: "Stage 5 (Validate) stress-tests the refined prompt on diverse edge cases to confirm production readiness before live deployment."
+      }
+    ];
+
+    const mod2Categories = [
+      { key: "hallucination", label: "Hallucination" },
+      { key: "fabricated", label: "Fabricated Info" },
+      { key: "confidence", label: "False Confidence" },
+      { key: "context", label: "Missing Context" },
+      { key: "outdated", label: "Outdated Info" }
+    ];
+
+    const mod2Items = [
+      {
+        id: "m2_1",
+        title: "An AI summary states SLA was '99.2% (exceeding target)' when the source report explicitly says '97.4% (below target)'",
+        desc: "Fluent prose that directly contradicts the grounded source document.",
+        correct: "hallucination",
+        why: "This is a classic Hallucination—the model generated statistically plausible positive phrasing that contradicts the attached source text."
+      },
+      {
+        id: "m2_2",
+        title: "A legal compliance draft cites 'Section 42B of the UK Automated Systems Act 2025' and includes a broken URL",
+        desc: "Specific statutory references and web links invented from scratch.",
+        correct: "fabricated",
+        why: "This is Fabricated Information—the LLM invented a non-existent statute and URL pattern to satisfy the appearance of an authoritative citation."
+      },
+      {
+        id: "m2_3",
+        title: "When given an ambiguous single-line ticket, the model asserts 'Guaranteed root cause: DNS failure' with zero caveats",
+        desc: "Authoritative, persuasive certainty masking an unverified guess.",
+        correct: "confidence",
+        why: "This demonstrates False Confidence—LLMs default to decisive, fluent business prose even when input evidence is insufficient to justify certainty."
+      },
+      {
+        id: "m2_4",
+        title: "An HR policy assistant quotes US 'at-will employment' rules because the prompt omitted 'United Kingdom'",
+        desc: "The model filled an unstated operational parameter with generic default assumptions.",
+        correct: "context",
+        why: "This stems from Missing Context—without explicit jurisdiction and company policy context, the model falls back on dominant training defaults."
+      },
+      {
+        id: "m2_5",
+        title: "An ungrounded assistant recommends deprecated API endpoints and 2023 tax thresholds",
+        desc: "Knowledge frozen at the model's pre-training cut-off date.",
+        correct: "outdated",
+        why: "This is Outdated Information—base LLM weights cannot know post-cut-off regulatory or software changes unless connected to live RAG/search tools."
+      }
+    ];
+
+    const mod3Categories = [
+      { key: "training", label: "Training Data Bias" },
+      { key: "prompt", label: "Prompt Bias" },
+      { key: "confirmation", label: "Confirmation Bias" },
+      { key: "cultural", label: "Cultural Bias" }
+    ];
+
+    const mod3Items = [
+      {
+        id: "m3_1",
+        title: "A prompt asks: 'List 5 reasons why migrating to Vendor X is far superior to Vendor Y' and the reviewer accepts it uncritically",
+        desc: "Leading phrasing in the instruction steers the model toward a one-sided conclusion.",
+        correct: "prompt",
+        why: "Prompt Bias occurs when leading questions or loaded adjectives inside the prompt skew the model's output away from an objective comparison."
+      },
+      {
+        id: "m3_2",
+        title: "An automated CV-ranking prompt consistently scores male-sounding names higher for Senior DevOps roles",
+        desc: "Historical demographic imbalances absorbed from internet-scale training corpora.",
+        correct: "training",
+        why: "Training Data Bias reflects historical occupational stereotypes embedded in the model's pre-training dataset—requiring anonymised/blinded inputs."
+      },
+      {
+        id: "m3_3",
+        title: "A manager asks the AI to validate their flawed migration timeline; the AI agrees enthusiastically and the manager ignores risk warnings",
+        desc: "Model sycophancy combined with selective human acceptance of belief-confirming text.",
+        correct: "confirmation",
+        why: "Confirmation Bias combines AI sycophancy (agreeing with the user's premise) with human tendency to trust outputs that reinforce existing beliefs."
+      },
+      {
+        id: "m3_4",
+        title: "A customer onboarding workflow defaults to US spelling ('behavior', 'color'), MM/DD/YYYY dates, and Thanksgiving holiday assumptions",
+        desc: "Anglophone US-centric norms overriding UK localisation standards.",
+        correct: "cultural",
+        why: "Cultural Bias arises when US-dominated training data imposes regional spelling, date formats, and cultural assumptions onto UK or international users."
+      }
+    ];
+
+    let state = { 1: {}, 2: {}, 3: {} };
+    let moduleCompleted = { 1: false, 2: false, 3: false, 4: false };
+
+    function initLab() {
+      renderSection("mod1-container", mod1Items, mod1Categories, 1);
+      renderSection("mod2-container", mod2Items, mod2Categories, 2);
+      renderSection("mod3-container", mod3Items, mod3Categories, 3);
+      updateOverallProgress();
+    }
+
+    function renderSection(containerId, items, categories, modNum) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "triage-row";
+        row.id = "row-" + item.id;
+
+        let chipsHtml = categories.map(cat => {
+          return '<button class="cat-chip" id="btn-' + item.id + '-' + cat.key + '" onclick="handleSelect(\'' + item.id + '\', \'' + cat.key + '\', ' + modNum + ')">' +
+                 cat.label + '</button>';
+        }).join("");
+
+        row.innerHTML =
+          '<div class="triage-text">' +
+            '<strong>' + (idx + 1) + '. ' + item.title + '</strong>' +
+            '<p>' + item.desc + '</p>' +
+            '<div class="triage-feedback" id="fb-' + item.id + '"></div>' +
+          '</div>' +
+          '<div class="btn-chip-group">' +
+            chipsHtml +
+          '</div>';
+        container.appendChild(row);
+      });
+    }
+
+    function handleSelect(itemId, chosenKey, modNum) {
+      const itemsMap = { 1: mod1Items, 2: mod2Items, 3: mod3Items };
+      const catsMap = { 1: mod1Categories, 2: mod2Categories, 3: mod3Categories };
+      const items = itemsMap[modNum];
+      const categories = catsMap[modNum];
+
+      state[modNum][itemId] = chosenKey;
+      const target = items.find(i => i.id === itemId);
+      const row = document.getElementById("row-" + itemId);
+      const fbEl = document.getElementById("fb-" + itemId);
+
+      categories.forEach(cat => {
+        document.getElementById("btn-" + itemId + "-" + cat.key).classList.remove("selected");
+      });
+      document.getElementById("btn-" + itemId + "-" + chosenKey).classList.add("selected");
+
+      const chosenLabel = categories.find(c => c.key === chosenKey).label;
+      const correctLabel = categories.find(c => c.key === target.correct).label;
+
+      if (chosenKey === target.correct) {
+        row.classList.remove("matched-wrong");
+        row.classList.add("matched-correct");
+        fbEl.className = "triage-feedback correct";
+        fbEl.innerHTML = "<strong>✓ Correct (" + correctLabel + "):</strong> " + target.why;
+      } else {
+        row.classList.remove("matched-correct");
+        row.classList.add("matched-wrong");
+        fbEl.className = "triage-feedback incorrect";
+        fbEl.innerHTML = "<strong>✗ Not quite (" + chosenLabel + "):</strong> Review the mechanism described above and match it to the specific stage or failure mode.";
+      }
+
+      const allRight = items.every(i => state[modNum][i.id] === i.correct);
+      moduleCompleted[modNum] = allRight;
+      updateCheckpointUI(modNum, allRight);
+      updateOverallProgress();
+    }
+
+    function evaluateRubric() {
+      const ids = ["crit-accuracy", "crit-relevance", "crit-clarity", "crit-completeness", "crit-tone", "crit-usability"];
+      const vals = ids.map(id => document.getElementById(id).value);
+      const fb = document.getElementById("rubric-feedback");
+
+      if (vals.some(v => v === "")) {
+        fb.style.color = "#991B1B";
+        fb.innerHTML = "<strong>⚠️ Incomplete Evaluation:</strong> Please score all 6 quality criteria (Accuracy, Relevance, Clarity, Completeness, Tone, and Usability) before submitting.";
+        return;
+      }
+
+      const acc = parseInt(document.getElementById("crit-accuracy").value, 10);
+      const comp = parseInt(document.getElementById("crit-completeness").value, 10);
+      const tone = parseInt(document.getElementById("crit-tone").value, 10);
+      const use = parseInt(document.getElementById("crit-usability").value, 10);
+      const total = vals.reduce((sum, v) => sum + parseInt(v, 10), 0);
+
+      if (acc === 0 && comp === 0 && tone === 0 && use === 0 && total <= 3) {
+        fb.style.color = "#166534";
+        fb.innerHTML =
+          "<strong>✓ Checkpoint 4 Complete (Total Rubric Score: " + total + " / 12 — Governance Verdict: REJECT &amp; REFINE):</strong> " +
+          "Why this verdict is right — Accuracy is 0 (hallucinated 4-hour outage, data loss &amp; $500 refund), Completeness is 0 (omitted the real 08:40–08:55 resolution), Tone is 0 (US spelling/currency &amp; generic salutation), and Usability is 0 (raw ```markdown code fences make it unsafe to send).";
+        moduleCompleted[4] = true;
+        updateCheckpointUI(4, true);
+      } else {
+        fb.style.color = "#991B1B";
+        fb.innerHTML =
+          "<strong>⚠️ Re-Inspect the Draft (Your Score: " + total + " / 12):</strong> " +
+          "Check carefully against the prompt brief—the draft fabricated a 4-hour outage and $500 check (Accuracy = 0), omitted the 08:40–08:55 fix (Completeness = 0), used US English ('apologize', 'check') (Tone = 0), and left raw ```markdown fences around the email (Usability = 0).";
+        moduleCompleted[4] = false;
+        updateCheckpointUI(4, false);
+      }
+
+      updateOverallProgress();
+    }
+
+    function updateCheckpointUI(num, isDone) {
+      document.getElementById("badge-mod-" + num).innerText = isDone ? "✓" : String(num);
+      document.getElementById("req-chk-" + num).innerText = isDone ? "✓" : String(num);
+      document.getElementById("tab-mod-" + num).classList.toggle("done", isDone);
+      document.getElementById("req-box-" + num).classList.toggle("completed", isDone);
+    }
+
+    function switchModule(modNum) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("mod-view-" + i).style.display = (i === modNum) ? "block" : "none";
+        document.getElementById("tab-mod-" + i).classList.toggle("active", i === modNum);
+      }
+    }
+
+    function updateOverallProgress() {
+      const doneCount = Object.values(moduleCompleted).filter(Boolean).length;
+      document.getElementById("progress-text").innerText = doneCount + " / 4 Checkpoints Complete";
+
+      const pill = document.getElementById("checklist-overall-pill");
+      pill.innerText = doneCount + " of 4 Checkpoints Completed";
+      pill.classList.toggle("completed", doneCount === 4);
+
+      const nextBtn = document.getElementById("btn-to-next");
+      const footerStatus = document.getElementById("footer-summary-status");
+
+      if (doneCount === 4) {
+        footerStatus.innerText = "🎉 All 4 Quality & Governance checkpoints mastered! Ready for the next workshop activity.";
+        nextBtn.style.animation = "pulse 1.5s infinite";
+      } else {
+        footerStatus.innerText = "Complete Topics 1–4 above to unlock the next workshop activity.";
+        nextBtn.style.animation = "none";
+      }
+    }
+
+    function resetAllActivities() {
+      if (confirm("Reset all 4 Quality & Governance Checkpoints?\n\nThis will clear all selections, feedback banners, and rubric scores.")) {
+        state = { 1: {}, 2: {}, 3: {} };
+        moduleCompleted = { 1: false, 2: false, 3: false, 4: false };
+
+        renderSection("mod1-container", mod1Items, mod1Categories, 1);
+        renderSection("mod2-container", mod2Items, mod2Categories, 2);
+        renderSection("mod3-container", mod3Items, mod3Categories, 3);
+
+        ["crit-accuracy", "crit-relevance", "crit-clarity", "crit-completeness", "crit-tone", "crit-usability"].forEach(id => {
+          document.getElementById(id).selectedIndex = 0;
+        });
+        document.getElementById("rubric-feedback").innerText = "";
+
+        for (let i = 1; i <= 4; i++) {
+          updateCheckpointUI(i, false);
+        }
+        switchModule(1);
+        updateOverallProgress();
+      }
+    }
+
+    initLab();
+  </script>
+</body>
+</html>
